@@ -85,7 +85,7 @@ Provisional interaction targets, for reference hardware, once that hardware is n
 
 These are engineering targets. They are not measurements.
 
-Performance work is evidence-led. The harness will compare repeated trials on identical hardware against Arch Linux, Fedora KDE, CachyOS, and Ubuntu where the comparison is meaningful, and it will publish scripts and raw results. Boot time is reported as firmware-to-login and login-to-usable-desktop separately.
+Performance measurements for the live image are `tests/performance/measure.py`, with the method in `tests/performance/METHOD.md`. Each published run keeps every trial and reports minimum, median, and maximum. Boot time is host start to the live shell, plus the guest's kernel and userspace split. Login-to-desktop, launch time, input latency, and frame pacing begin when the desktop session exists. Comparisons with other distributions use this same harness on the same machine.
 
 ## Installer and ISO
 

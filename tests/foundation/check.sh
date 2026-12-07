@@ -38,6 +38,8 @@ need iso/archiso/profiles/anvex/airootfs/etc/os-release
 need iso/archiso/profiles/anvex/airootfs/usr/local/bin/anvex-live-info
 need iso/build-container.sh
 need iso/boot-qemu.sh
+need tests/performance/METHOD.md
+need tests/performance/measure.py
 
 while IFS= read -r record; do
   need "docs/ADR/${record}"
@@ -116,6 +118,13 @@ if "ID=anvex" not in os_release:
 info = root.joinpath("iso/archiso/profiles/anvex/airootfs/usr/local/bin/anvex-live-info").read_text()
 if "ANVEX_LIVE_READY" not in info:
     errors.append("anvex-live-info does not print the ready marker")
+
+method = root.joinpath("tests/performance/METHOD.md").read_text()
+measure = root.joinpath("tests/performance/measure.py").read_text()
+if "10 seconds" not in method:
+    errors.append("performance method does not define the settle window")
+if "ANVEX_LIVE_READY" not in measure or "cpu_busy_pct" not in measure:
+    errors.append("performance harness is missing the live-image sample")
 
 index = root.joinpath("docs/ADR/README.md").read_text()
 for record in [
