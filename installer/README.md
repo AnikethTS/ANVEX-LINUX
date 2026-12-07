@@ -1,13 +1,14 @@
 # Installer
 
-The graphical installer is an ANVEX product. It uses Arch's disk and package tools where those tools already do the job, and it previews every destructive disk operation before it runs.
+The graphical installer comes later. The engine in `engine/anvex-install` can already install a bootable system onto one whole disk.
 
-| Path | Contents |
-|---|---|
-| `engine/` | Install orchestration. |
-| `frontend/` | Graphical UI. |
-| `partitioning/` | Disk discovery, previews, Btrfs, ext4, and LUKS2. |
-| `hardware/` | Firmware, network, and device detection. |
-| `profiles/` | Profile selection during install. Reads `distribution/profiles/`. |
+It prints the partition plan and writes nothing unless `--confirm` is present. It refuses the live CD. The layout is a GPT disk with a FAT32 EFI system partition and a btrfs root. Subvolumes are `@`, `@home`, and `@snapshots`. The bootloader is systemd-boot and the kernel is linux-lts. After the files are in place it creates a read-only snapshot, `@snapshots/install`.
 
-The installer is later than the first ISO. Partitioning experiments run against disposable QEMU disks. The backend library is still an open choice; see the open decisions in `docs/ARCHITECTURE.md`.
+`--test-autologin` is only for the disposable QEMU check. It logs in on the serial console so the boot can be observed.
+
+```bash
+bash tests/installer/test_guard.sh
+python3 installer/qemu-install.py iso/out/anvex-linux-0.1.0-dev-x86_64.iso
+```
+
+The QEMU command creates `iso/out/anvex-installed.qcow2`, installs from the live ISO, then boots that disk with UEFI. It does not touch a physical disk. The first run downloads `base` and `linux-lts` into `iso/out/pkg-cache` and prints each stage. Later runs reuse that cache.
