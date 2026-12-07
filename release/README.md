@@ -5,7 +5,7 @@ Promotion from a tested snapshot to a channel, plus the human-facing records aro
 | Path | Contents |
 |---|---|
 | `manifests/` | Signed manifests for promoted snapshots. |
-| `promotion/` | Promotion tooling and approval records. |
+| `promotion/` | `snapshot.py` creates a snapshot from a pacman local database, checks that every dependency is inside the set, signs the manifest, and promotes a channel pointer. |
 | `changelogs/` | Release notes. |
 | `security-advisories/` | Published advisories. |
 | `rollback/` | Recovery guidance tied to a snapshot. |

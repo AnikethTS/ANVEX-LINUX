@@ -143,4 +143,5 @@ if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
+python3 tests/packages/test_snapshot.py
 echo "foundation check passed ($version)"
