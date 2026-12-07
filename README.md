@@ -1,5 +1,9 @@
 # ANVEX Linux
 
+<p align="center">
+  <img src="distribution/branding/logo.png" alt="ANVEX Linux" width="480">
+</p>
+
 Performance without compromise.
 
 ANVEX is an Arch-based Linux distribution with a custom Wayland desktop, a stable release channel, its own signed repositories, and a first-party installer. It is aimed at everyday desktop users, Linux enthusiasts, and developers, using one operating system and optional installation profiles.
