@@ -10,4 +10,4 @@
 | `hardware/` | Device-matrix results. The matrix itself is not defined yet. |
 | `performance/` | Repeatable boot, memory, CPU, launch, input, frame, I/O, battery, and thermal measurements. |
 
-`foundation/check.sh` is the only check that runs today. Performance numbers are published with the method, the hardware, and the full set of trials. A best single run is not a result.
+`foundation/check.sh` checks the baseline documents. `tests/performance/measure.py` measures the live ISO. Performance numbers are published with the method, the hardware, and the full set of trials. A best single run is not a result.
