@@ -32,6 +32,12 @@ need docs/RELEASES.md
 need docs/DEVELOPMENT.md
 need docs/ANVEX_Linux_Technical_Blueprint.pdf
 need docs/ADR/README.md
+need iso/archiso/profiles/anvex/profiledef.sh
+need iso/archiso/profiles/anvex/packages.x86_64
+need iso/archiso/profiles/anvex/airootfs/etc/os-release
+need iso/archiso/profiles/anvex/airootfs/usr/local/bin/anvex-live-info
+need iso/build-container.sh
+need iso/boot-qemu.sh
 
 while IFS= read -r record; do
   need "docs/ADR/${record}"
@@ -92,6 +98,24 @@ if 'extends = "desktop"' not in developer:
 logo = root.joinpath("distribution/branding/logo.png").read_bytes()[:8]
 if logo != b"\x89PNG\r\n\x1a\n":
     errors.append("distribution/branding/logo.png is not a PNG")
+
+profile = root.joinpath("iso/archiso/profiles/anvex/profiledef.sh").read_text()
+for needle in ('iso_name="anvex-linux"', 'install_dir="anvex"', "uefi.grub", "bios.syslinux"):
+    if needle not in profile:
+        errors.append(f"profiledef.sh missing {needle}")
+
+packages = root.joinpath("iso/archiso/profiles/anvex/packages.x86_64").read_text().splitlines()
+for name in ("base", "linux", "mkinitcpio-archiso", "qemu-guest-agent", "openssh"):
+    if name not in packages:
+        errors.append(f"live package list missing {name}")
+
+os_release = root.joinpath("iso/archiso/profiles/anvex/airootfs/etc/os-release").read_text()
+if "ID=anvex" not in os_release:
+    errors.append("live os-release is not ANVEX")
+
+info = root.joinpath("iso/archiso/profiles/anvex/airootfs/usr/local/bin/anvex-live-info").read_text()
+if "ANVEX_LIVE_READY" not in info:
+    errors.append("anvex-live-info does not print the ready marker")
 
 index = root.joinpath("docs/ADR/README.md").read_text()
 for record in [

@@ -1,0 +1,10 @@
+ANVEX Linux live environment.
+
+This image is the First Boot milestone: a shell, networking, and virtual-machine
+guest support. It is not the installed system and it does not include the
+ANVEX desktop.
+
+  anvex-live-info    show version, kernel, hypervisor, and network addresses
+
+The live root account has an empty password. Do not expose this image on a
+network you do not control.

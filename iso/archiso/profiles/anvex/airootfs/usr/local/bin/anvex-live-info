@@ -1,0 +1,25 @@
+#!/bin/bash
+# Print the facts the First Boot milestone has to demonstrate.
+set -u
+
+echo "ANVEX Linux live environment"
+if [[ -r /etc/os-release ]]; then
+    # shellcheck disable=SC1091
+    . /etc/os-release
+    printf 'version: %s\n' "${VERSION_ID:-unknown}"
+    printf 'id: %s\n' "${ID:-unknown}"
+fi
+printf 'kernel: %s\n' "$(uname -r)"
+if virt="$(systemd-detect-virt 2>/dev/null)"; then
+    printf 'virt: %s\n' "$virt"
+else
+    echo "virt: none"
+fi
+
+echo "network:"
+ip -brief addr || true
+
+echo "block:"
+lsblk -d -o NAME,SIZE,TYPE,TRAN,MODEL || true
+
+echo "ANVEX_LIVE_READY"
