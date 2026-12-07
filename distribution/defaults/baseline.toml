@@ -1,0 +1,39 @@
+# System defaults for ANVEX. This file records the locked baseline.
+# It is not an installed configuration and it does not provision a machine.
+
+[identity]
+name = "ANVEX Linux"
+id = "anvex"
+version_id = "0.1.0-dev"
+
+[system]
+architecture = "x86_64"
+upstream = "arch"
+package_manager = "pacman"
+package_build = "makepkg"
+package_archive = ".pkg.tar.zst"
+kernel = "linux-lts"
+c_library = "glibc"
+init = "systemd"
+bootloader = "systemd-boot"
+initramfs = "dracut"
+filesystem = "btrfs"
+encryption = "luks2"
+firmware = "uefi"
+graphics = "mesa"
+audio = "pipewire"
+networking = "networkmanager"
+
+[desktop]
+protocol = "wayland"
+implementation = "rust"
+compositor_candidate = "smithay"
+default_theme = "dark"
+light_theme = true
+
+[release]
+default_edition = "stable"
+default_channel = "stable"
+feature_cadence = "6 months"
+security_updates_between_features = true
+optional_channels = ["testing", "rolling"]

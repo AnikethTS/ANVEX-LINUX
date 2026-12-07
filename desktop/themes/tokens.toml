@@ -1,0 +1,46 @@
+# Starting design tokens from the architecture baseline.
+# Contrast, accessibility, and real-device checks come before these values are final.
+
+[grid]
+base_px = 4
+
+[radius]
+small_px = 8
+standard_px = 12
+large_px = 18
+floating_panel_px = 20
+
+[motion]
+min_ms = 120
+max_ms = 220
+respect_reduced_motion = true
+
+[typography]
+style = "variable-sans"
+notes = "Clean variable sans-serif with readable sizing and scaling. The typeface is not chosen yet."
+
+[iconography]
+family = "anvex-original"
+notes = "One original icon family across the desktop."
+
+[color.dark]
+background = "#101216"
+surface = "#1B1F27"
+elevated_surface = "#272D38"
+text_primary = "#F3F5F8"
+text_secondary = "#9CA6B5"
+accent = "#438BFF"
+
+[color.light]
+background = "#F5F6F8"
+surface = "#FFFFFF"
+elevated_surface = "#E9EDF3"
+text_primary = "#171B22"
+text_secondary = "#596474"
+accent = "#286FDC"
+
+[theme]
+default = "dark"
+light_supported = true
+effects = "hardware-adaptive"
+opaque_fallback = true

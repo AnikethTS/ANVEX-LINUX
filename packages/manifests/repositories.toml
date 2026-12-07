@@ -1,0 +1,26 @@
+# Repository groups. Channels are promotion policies over these groups,
+# not separate copies of every package.
+
+[[repository]]
+name = "anvex-core"
+purpose = "Essential ANVEX system packages, defaults, and integration."
+
+[[repository]]
+name = "anvex-desktop"
+purpose = "Compositor, shell, desktop services, and first-party desktop applications."
+
+[[repository]]
+name = "anvex-extra"
+purpose = "Additional applications and optional utilities."
+
+[channel.stable]
+role = "Default production channel."
+policy = "Approved, tested repository snapshots only."
+
+[channel.testing]
+role = "Beta testers and contributors."
+policy = "Release candidates and integration builds."
+
+[channel.rolling]
+role = "Advanced users who want faster upstream integration."
+policy = "Continuously integrated packages that have still passed ANVEX checks."

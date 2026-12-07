@@ -1,0 +1,16 @@
+id = "developer"
+name = "ANVEX Developer"
+default = false
+extends = "desktop"
+channel = "stable"
+summary = "Desktop profile plus development utilities. Installed only when the user selects it."
+
+# Filled when the developer package set is chosen. Everyday installs do not pull these in.
+packages = []
+
+capabilities = [
+  "git",
+  "openssh",
+  "containers",
+  "toolchain",
+]

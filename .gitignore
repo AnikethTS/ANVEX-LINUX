@@ -1,0 +1,37 @@
+# Package and build output
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.pkg.tar.gz
+pkg/
+src/
+*.log
+
+# ISO and archiso work directories
+*.iso
+iso/**/work/
+iso/**/out/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Virtual disks and firmware copies used for local boot tests
+*.qcow2
+*.img
+OVMF_VARS*.fd
+
+# Release signing material. Public key policy is documented; private keys stay offline.
+*.pem
+*.key
+*.gpg
+
+# Editor and OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store

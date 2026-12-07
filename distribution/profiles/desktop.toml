@@ -1,0 +1,15 @@
+id = "desktop"
+name = "ANVEX Desktop"
+default = true
+extends = ""
+channel = "stable"
+summary = "Everyday installation: stable channel, ANVEX desktop, and guided defaults."
+
+# Filled when anvex-core and anvex-desktop recipes exist.
+packages = []
+
+capabilities = [
+  "stable-channel",
+  "anvex-desktop",
+  "guided-defaults",
+]
