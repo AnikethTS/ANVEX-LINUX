@@ -1,0 +1,3686 @@
+{
+  "id": "4b4a0b9f3465f649c0c7f7272cd552624aae99940195c295456be546f18c52fc",
+  "installed_at": 1796676882,
+  "packages": [
+    {
+      "arch": "x86_64",
+      "base": "acl",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL-2.1-or-later AND GPL-2.0-or-later"
+      ],
+      "name": "acl",
+      "provides": [
+        "libacl.so=1-64"
+      ],
+      "version": "2.4.0-1"
+    },
+    {
+      "arch": "any",
+      "base": "archlinux-keyring",
+      "depends": [
+        "pacman"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "archlinux-keyring",
+      "provides": [],
+      "version": "20261204-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "attr",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL-2.1-or-later AND GPL-2.0-or-later"
+      ],
+      "name": "attr",
+      "provides": [
+        "libattr.so=1-64"
+      ],
+      "version": "2.6.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "audit",
+      "depends": [
+        "bash",
+        "glibc",
+        "krb5",
+        "libkrb5.so=3-64",
+        "libgssapi_krb5.so=2-64",
+        "libcap-ng",
+        "libcap-ng.so=0-64"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-2.0-or-later"
+      ],
+      "name": "audit",
+      "provides": [
+        "libaudit.so=1-64",
+        "libauparse.so=0-64"
+      ],
+      "version": "4.2.2-1"
+    },
+    {
+      "arch": "any",
+      "base": "base",
+      "depends": [
+        "filesystem",
+        "gcc-libs",
+        "glibc",
+        "bash",
+        "coreutils",
+        "file",
+        "findutils",
+        "gawk",
+        "grep",
+        "procps-ng",
+        "sed",
+        "tar",
+        "gettext",
+        "pciutils",
+        "psmisc",
+        "shadow",
+        "util-linux",
+        "bzip2",
+        "gzip",
+        "xz",
+        "licenses",
+        "pacman",
+        "archlinux-keyring",
+        "systemd",
+        "systemd-sysvcompat",
+        "iputils",
+        "iproute2"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "name": "base",
+      "provides": [],
+      "version": "3-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "bash",
+      "depends": [
+        "readline",
+        "libreadline.so=8-64",
+        "glibc",
+        "ncurses"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "bash",
+      "provides": [
+        "sh"
+      ],
+      "version": "5.3.20-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "binutils",
+      "depends": [
+        "glibc",
+        "jansson",
+        "libelf",
+        "libgcc",
+        "libstdc++",
+        "zlib",
+        "zstd"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "GPL-3.0-or-later",
+        "LGPL-2.0-or-later",
+        "LGPL-3.0-or-later",
+        "GFDL-1.3",
+        "FSFAP"
+      ],
+      "name": "binutils",
+      "provides": [
+        "libctf.so=0-64",
+        "libgprofng.so=0-64",
+        "libsframe.so=3-64"
+      ],
+      "version": "2.47-4"
+    },
+    {
+      "arch": "x86_64",
+      "base": "brotli",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "brotli",
+      "provides": [
+        "libbrotlicommon.so=1-64",
+        "libbrotlidec.so=1-64",
+        "libbrotlienc.so=1-64"
+      ],
+      "version": "1.2.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "bzip2",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "BSD"
+      ],
+      "name": "bzip2",
+      "provides": [
+        "libbz2.so=1.0-64"
+      ],
+      "version": "1.0.8-6"
+    },
+    {
+      "arch": "any",
+      "base": "ca-certificates",
+      "depends": [
+        "ca-certificates-mozilla"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "ca-certificates",
+      "provides": [],
+      "version": "20240618-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "nss",
+      "depends": [
+        "ca-certificates-utils>=20181109-3"
+      ],
+      "license": [
+        "MPL-2.0"
+      ],
+      "name": "ca-certificates-mozilla",
+      "provides": [],
+      "version": "3.135-1"
+    },
+    {
+      "arch": "any",
+      "base": "ca-certificates",
+      "depends": [
+        "bash",
+        "coreutils",
+        "findutils",
+        "p11-kit"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "ca-certificates-utils",
+      "provides": [
+        "ca-certificates",
+        "ca-certificates-java"
+      ],
+      "version": "20240618-1"
+    },
+    {
+      "arch": "any",
+      "base": "cloud-init",
+      "depends": [
+        "bash",
+        "dhcp-client",
+        "openbsd-netcat",
+        "python",
+        "python-configobj",
+        "python-jinja",
+        "python-jsonpatch",
+        "python-jsonschema",
+        "python-netifaces",
+        "python-oauthlib",
+        "python-pyserial",
+        "python-pyyaml",
+        "python-referencing",
+        "python-requests",
+        "python-typing_extensions",
+        "sudo",
+        "systemd"
+      ],
+      "license": [
+        "GPL-3.0-only OR Apache-2.0"
+      ],
+      "name": "cloud-init",
+      "provides": [],
+      "version": "26.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "coreutils",
+      "depends": [
+        "acl",
+        "attr",
+        "glibc",
+        "gmp",
+        "libcap",
+        "openssl"
+      ],
+      "license": [
+        "GPL-3.0-or-later",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "coreutils",
+      "provides": [],
+      "version": "9.12-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "cryptsetup",
+      "depends": [
+        "device-mapper",
+        "libdevmapper.so=1.02-64",
+        "glibc",
+        "openssl",
+        "libcrypto.so=4-64",
+        "popt",
+        "util-linux-libs",
+        "libblkid.so=1-64",
+        "libuuid.so=1-64",
+        "json-c",
+        "libjson-c.so=5-64"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "cryptsetup",
+      "provides": [
+        "libcryptsetup.so=12-64"
+      ],
+      "version": "2.8.9-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "curl",
+      "depends": [
+        "ca-certificates",
+        "brotli",
+        "libbrotlidec.so=1-64",
+        "krb5",
+        "libgssapi_krb5.so=2-64",
+        "libidn2",
+        "libidn2.so=0-64",
+        "libnghttp2",
+        "libnghttp2.so=14-64",
+        "libnghttp3",
+        "libnghttp3.so=9-64",
+        "libngtcp2",
+        "libngtcp2.so=16-64",
+        "libpsl",
+        "libpsl.so=5-64",
+        "libssh2",
+        "libssh2.so=1-64",
+        "openssl",
+        "libcrypto.so=4-64",
+        "libssl.so=4-64",
+        "zlib",
+        "libz.so=1-64",
+        "zstd",
+        "libzstd.so=1-64"
+      ],
+      "license": [
+        "curl"
+      ],
+      "name": "curl",
+      "provides": [
+        "libcurl.so=4-64"
+      ],
+      "version": "8.23.0-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "dbus",
+      "depends": [
+        "audit",
+        "expat",
+        "glibc",
+        "libcap-ng",
+        "systemd-libs",
+        "libaudit.so=1-64",
+        "libcap-ng.so=0-64",
+        "libexpat.so=1-64",
+        "libsystemd.so=0-64"
+      ],
+      "license": [
+        "AFL-2.1 OR GPL-2.0-or-later"
+      ],
+      "name": "dbus",
+      "provides": [
+        "libdbus",
+        "libdbus-1.so=3-64"
+      ],
+      "version": "1.16.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "dbus-broker",
+      "depends": [
+        "audit",
+        "expat",
+        "glibc",
+        "libcap-ng",
+        "libgcc",
+        "systemd-libs",
+        "libaudit.so=1-64",
+        "libcap-ng.so=0-64",
+        "libexpat.so=1-64",
+        "libsystemd.so=0-64"
+      ],
+      "license": [
+        "Apache-2.0"
+      ],
+      "name": "dbus-broker",
+      "provides": [],
+      "version": "37-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "dbus-broker",
+      "depends": [
+        "dbus",
+        "dbus-broker"
+      ],
+      "license": [
+        "Apache-2.0"
+      ],
+      "name": "dbus-broker-units",
+      "provides": [
+        "dbus-units"
+      ],
+      "version": "37-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "dbus-broker",
+      "depends": [
+        "dbus-broker-units"
+      ],
+      "license": [
+        "CC0-1.0"
+      ],
+      "name": "dbus-units",
+      "provides": [],
+      "version": "37-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "lvm2",
+      "depends": [
+        "bash",
+        "glibc",
+        "libgcc",
+        "libgcc_s.so=1-64",
+        "systemd-libs",
+        "libudev.so"
+      ],
+      "license": [
+        "GPL-2.0-only",
+        "LGPL-2.1-only"
+      ],
+      "name": "device-mapper",
+      "provides": [
+        "libdevmapper.so=1.02-64",
+        "libdevmapper-event.so=1.02-64"
+      ],
+      "version": "2.03.44-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "dhcp",
+      "depends": [
+        "glibc",
+        "bash",
+        "iproute2",
+        "run-parts"
+      ],
+      "license": [
+        "custom:isc-dhcp"
+      ],
+      "name": "dhclient",
+      "provides": [
+        "dhcp-client"
+      ],
+      "version": "4.4.3.P1-4"
+    },
+    {
+      "arch": "x86_64",
+      "base": "diffutils",
+      "depends": [
+        "glibc",
+        "bash"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "diffutils",
+      "provides": [],
+      "version": "3.12-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "e2fsprogs",
+      "depends": [
+        "sh",
+        "util-linux-libs"
+      ],
+      "license": [
+        "GPL",
+        "LGPL",
+        "MIT"
+      ],
+      "name": "e2fsprogs",
+      "provides": [
+        "libcom_err.so=2-64",
+        "libe2p.so=2-64",
+        "libext2fs.so=2-64",
+        "libss.so=2-64"
+      ],
+      "version": "1.47.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "expat",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "expat",
+      "provides": [
+        "libexpat.so=1-64"
+      ],
+      "version": "2.11.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "file",
+      "depends": [
+        "glibc",
+        "bzip2",
+        "libbz2.so=1.0-64",
+        "libseccomp",
+        "libseccomp.so=2-64",
+        "xz",
+        "liblzma.so=5-64",
+        "zlib",
+        "libz.so=1-64",
+        "zstd",
+        "libzstd.so=1-64"
+      ],
+      "license": [
+        "BSD-2-Clause-Darwin"
+      ],
+      "name": "file",
+      "provides": [
+        "libmagic.so=1-64"
+      ],
+      "version": "5.48-1"
+    },
+    {
+      "arch": "any",
+      "base": "filesystem",
+      "depends": [
+        "iana-etc"
+      ],
+      "license": [
+        "0BSD"
+      ],
+      "name": "filesystem",
+      "provides": [],
+      "version": "2025.10.12-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "findutils",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "findutils",
+      "provides": [],
+      "version": "4.11.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "fuse3",
+      "depends": [],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "fuse-common",
+      "provides": [],
+      "version": "3.18.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "fuse3",
+      "depends": [
+        "fuse-common",
+        "glibc",
+        "liburing",
+        "liburing.so=2-64",
+        "numactl",
+        "libnuma.so=1-64"
+      ],
+      "license": [
+        "GPL-2.0-only",
+        "LGPL-2.1-only"
+      ],
+      "name": "fuse3",
+      "provides": [],
+      "version": "3.18.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gawk",
+      "depends": [
+        "sh",
+        "glibc",
+        "mpfr"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "gawk",
+      "provides": [
+        "awk"
+      ],
+      "version": "5.4.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libasan",
+        "libatomic",
+        "libgcc",
+        "libgfortran",
+        "libgomp",
+        "libhwasan",
+        "liblsan",
+        "libobjc",
+        "libquadmath",
+        "libstdc++",
+        "libtsan",
+        "libubsan"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "gcc-libs",
+      "provides": [
+        "gcc-libs-multilib"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gdbm",
+      "depends": [
+        "glibc",
+        "sh",
+        "readline",
+        "libreadline.so=8-64"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "gdbm",
+      "provides": [
+        "libgdbm_compat.so=4-64",
+        "libgdbm.so=6-64"
+      ],
+      "version": "1.26-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gettext",
+      "depends": [
+        "acl",
+        "attr",
+        "curl",
+        "glibc",
+        "json-c",
+        "libgcc",
+        "libgomp",
+        "libstdc++",
+        "gnulib-l10n",
+        "libunistring",
+        "libxml2",
+        "ncurses",
+        "sh"
+      ],
+      "license": [
+        "GFDL-1.2-only",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "LGPL-2.0-only"
+      ],
+      "name": "gettext",
+      "provides": [],
+      "version": "1.0-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "glib2",
+      "depends": [
+        "bash",
+        "glibc",
+        "libffi",
+        "libsysprof-capture",
+        "pcre2",
+        "util-linux-libs",
+        "zlib",
+        "libffi.so=8-64",
+        "libmount.so=1-64"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "glib2",
+      "provides": [
+        "libglib-2.0.so=0-64",
+        "libgio-2.0.so=0-64",
+        "libgirepository-2.0.so=0-64",
+        "libgmodule-2.0.so=0-64",
+        "libgobject-2.0.so=0-64",
+        "libgthread-2.0.so=0-64"
+      ],
+      "version": "2.90.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "glibc",
+      "depends": [
+        "linux-api-headers>=4.10",
+        "tzdata",
+        "filesystem"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-2.1-or-later"
+      ],
+      "name": "glibc",
+      "provides": [],
+      "version": "2.44+r78+gfcfb867c58ab-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gmp",
+      "depends": [
+        "libgcc",
+        "libstdc++",
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-3.0-or-later"
+      ],
+      "name": "gmp",
+      "provides": [],
+      "version": "6.3.0-3"
+    },
+    {
+      "arch": "any",
+      "base": "gnulib-l10n",
+      "depends": [],
+      "license": [
+        "LGPL-2.0-or-later"
+      ],
+      "name": "gnulib-l10n",
+      "provides": [],
+      "version": "20241231-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gnupg",
+      "depends": [
+        "glibc",
+        "gnutls",
+        "libgcrypt",
+        "libgpg-error",
+        "libksba",
+        "libldap",
+        "libusb",
+        "pinentry",
+        "sh",
+        "sqlite",
+        "tpm2-tss",
+        "zlib",
+        "bzip2",
+        "libbz2.so=1.0-64",
+        "libassuan",
+        "libassuan.so=9-64",
+        "npth",
+        "libnpth.so=0-64",
+        "readline",
+        "libreadline.so=8-64"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-4-Clause",
+        "CC0-1.0",
+        "GPL-2.0-or-later",
+        "GPL-3.0-or-later",
+        "LGPL-2.1-or-later",
+        "LGPL-3.0-or-later OR GPL-2.0-or-later",
+        "MIT",
+        "Unicode-TOU"
+      ],
+      "name": "gnupg",
+      "provides": [],
+      "version": "2.4.9-4"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gnutls",
+      "depends": [
+        "glibc",
+        "gmp",
+        "libtasn1",
+        "zlib",
+        "nettle",
+        "leancrypto",
+        "libstdc++",
+        "libgcc",
+        "libp11-kit",
+        "libidn2",
+        "zstd",
+        "libidn2.so=0-64",
+        "libunistring",
+        "brotli"
+      ],
+      "license": [
+        "GPL-3.0-or-later AND LGPL-2.1-or-later"
+      ],
+      "name": "gnutls",
+      "provides": [],
+      "version": "3.8.14-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gpgme",
+      "depends": [
+        "glibc",
+        "libassuan",
+        "libassuan.so=9-64",
+        "libgpg-error",
+        "gnupg>=2"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-2.0-or-later",
+        "LGPL-2.1-or-later",
+        "MIT"
+      ],
+      "name": "gpgme",
+      "provides": [
+        "libgpgme.so=45-64"
+      ],
+      "version": "2.3.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "grep",
+      "depends": [
+        "glibc",
+        "pcre2"
+      ],
+      "license": [
+        "GPL3"
+      ],
+      "name": "grep",
+      "provides": [],
+      "version": "3.12-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gzip",
+      "depends": [
+        "glibc",
+        "sh",
+        "coreutils",
+        "sed"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "gzip",
+      "provides": [],
+      "version": "1.15-1"
+    },
+    {
+      "arch": "any",
+      "base": "hwdata",
+      "depends": [],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "hwdata",
+      "provides": [],
+      "version": "0.412-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "linux-tools",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "hyperv",
+      "provides": [],
+      "version": "7.3.8-1"
+    },
+    {
+      "arch": "any",
+      "base": "iana-etc",
+      "depends": [],
+      "license": [
+        "custom:none"
+      ],
+      "name": "iana-etc",
+      "provides": [],
+      "version": "20260617-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "icu",
+      "depends": [
+        "glibc",
+        "libstdc++",
+        "libgcc",
+        "sh"
+      ],
+      "license": [
+        "LicenseRef-Unicode-3.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "NAIST-2003"
+      ],
+      "name": "icu",
+      "provides": [
+        "libicudata.so=78-64",
+        "libicui18n.so=78-64",
+        "libicuio.so=78-64",
+        "libicutest.so=78-64",
+        "libicutu.so=78-64",
+        "libicuuc.so=78-64"
+      ],
+      "version": "78.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "iproute2",
+      "depends": [
+        "glibc",
+        "libxtables.so=12-64",
+        "libcap",
+        "libcap.so=2-64",
+        "libelf",
+        "libbpf",
+        "libbpf.so=1-64"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "iproute2",
+      "provides": [
+        "iproute"
+      ],
+      "version": "7.3.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "iptables",
+      "depends": [
+        "bash",
+        "glibc",
+        "libmnl",
+        "libnetfilter_conntrack",
+        "libnfnetlink",
+        "libnftnl",
+        "libpcap",
+        "nftables"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "iptables",
+      "provides": [
+        "iptables-nft",
+        "libip4tc.so=2-64",
+        "libip6tc.so=2-64",
+        "libipq.so=0-64",
+        "libxtables.so=12-64",
+        "arptables",
+        "ebtables"
+      ],
+      "version": "1:1.8.13-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "iputils",
+      "depends": [
+        "libcap",
+        "libidn2"
+      ],
+      "license": [
+        "BSD-3-Clause",
+        "GPL-2.0-or-later"
+      ],
+      "name": "iputils",
+      "provides": [],
+      "version": "20250605-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "jansson",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "jansson",
+      "provides": [],
+      "version": "2.15.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "json-c",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "json-c",
+      "provides": [
+        "libjson-c.so=5-64"
+      ],
+      "version": "0.19-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "kbd",
+      "depends": [
+        "glibc",
+        "gzip",
+        "pam"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "kbd",
+      "provides": [
+        "vlock"
+      ],
+      "version": "2.10.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "keyutils",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-2.1-or-later"
+      ],
+      "name": "keyutils",
+      "provides": [
+        "libkeyutils.so=1-64"
+      ],
+      "version": "1.6.3-4"
+    },
+    {
+      "arch": "x86_64",
+      "base": "kmod",
+      "depends": [
+        "glibc",
+        "zlib",
+        "openssl",
+        "xz",
+        "zstd"
+      ],
+      "license": [
+        "LGPL-2.1-or-later",
+        "GPL-2.0-or-later"
+      ],
+      "name": "kmod",
+      "provides": [
+        "libkmod.so=2-64"
+      ],
+      "version": "34.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "krb5",
+      "depends": [
+        "bash",
+        "e2fsprogs",
+        "glibc",
+        "keyutils",
+        "libldap",
+        "libverto-module-base",
+        "openssl",
+        "lmdb",
+        "libcom_err.so=2-64",
+        "libkeyutils.so=1-64",
+        "libss.so=2-64",
+        "libverto.so=1-64"
+      ],
+      "license": [
+        "custom"
+      ],
+      "name": "krb5",
+      "provides": [
+        "libgssapi_krb5.so=2-64",
+        "libgssrpc.so=4-64",
+        "libk5crypto.so=3-64",
+        "libkadm5clnt_mit.so=12-64",
+        "libkadm5srv_mit.so=12-64",
+        "libkdb5.so=10-64",
+        "libkdb_ldap.so=1-64",
+        "libkrad.so=0-64",
+        "libkrb5.so=3-64",
+        "libkrb5support.so=0-64"
+      ],
+      "version": "1.22.2-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "leancrypto",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LicenseRef-BSDvariant",
+        "LicenseRef-leancrypto"
+      ],
+      "name": "leancrypto",
+      "provides": [],
+      "version": "1.9.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libarchive",
+      "depends": [
+        "acl",
+        "bzip2",
+        "glibc",
+        "libxml2",
+        "lz4",
+        "openssl",
+        "xz",
+        "zlib",
+        "zstd",
+        "libacl.so=1-64",
+        "libbz2.so=1.0-64",
+        "libxml2.so=16-64",
+        "libcrypto.so=4-64",
+        "liblzma.so=5-64",
+        "libz.so=1-64",
+        "libzstd.so=1-64"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-4-Clause-UC",
+        "Apache-2.0 OR CC0-1.0 OR OpenSSL"
+      ],
+      "name": "libarchive",
+      "provides": [
+        "libarchive.so=13-64"
+      ],
+      "version": "3.8.11-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libasan",
+      "provides": [
+        "libasan.so=8-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libassuan",
+      "depends": [
+        "glibc",
+        "libgpg-error",
+        "sh"
+      ],
+      "license": [
+        "FSFULLR",
+        "GPL-2.0-or-later",
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libassuan",
+      "provides": [
+        "libassuan.so=9-64"
+      ],
+      "version": "3.0.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libatomic",
+      "provides": [
+        "libatomic.so=1-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libbpf",
+      "depends": [
+        "glibc",
+        "libelf",
+        "linux-api-headers",
+        "zlib"
+      ],
+      "license": [
+        "LGPL-2.1-only OR BSD-2-Clause"
+      ],
+      "name": "libbpf",
+      "provides": [
+        "libbpf.so=1-64"
+      ],
+      "version": "1.8.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libbsd",
+      "depends": [
+        "glibc",
+        "libmd"
+      ],
+      "license": [
+        "custom"
+      ],
+      "name": "libbsd",
+      "provides": [],
+      "version": "0.12.2-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libcap",
+      "depends": [
+        "glibc",
+        "pam"
+      ],
+      "license": [
+        "BSD-3-Clause OR GPL-2.0-only"
+      ],
+      "name": "libcap",
+      "provides": [
+        "libcap.so=2-64",
+        "libpsx.so=2-64"
+      ],
+      "version": "2.78-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libcap-ng",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libcap-ng",
+      "provides": [
+        "libcap-ng.so=0-64",
+        "libdrop_ambient.so=0-64"
+      ],
+      "version": "1.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libdnet",
+      "depends": [],
+      "license": [
+        "BSD"
+      ],
+      "name": "libdnet",
+      "provides": [],
+      "version": "1.18.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libedit",
+      "depends": [
+        "glibc",
+        "libncursesw.so=6-64",
+        "ncurses"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "libedit",
+      "provides": [
+        "libedit.so=0-64"
+      ],
+      "version": "20260512_3.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "elfutils",
+      "depends": [
+        "bzip2",
+        "libbz2.so=1.0-64",
+        "curl",
+        "libcurl.so=4-64",
+        "glibc",
+        "json-c",
+        "xz",
+        "liblzma.so=5-64",
+        "zlib",
+        "zstd",
+        "libzstd.so=1-64"
+      ],
+      "license": [
+        "GPL-2.0-or-later OR LGPL-3.0-or-later"
+      ],
+      "name": "libelf",
+      "provides": [],
+      "version": "0.197-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libevent",
+      "depends": [
+        "glibc",
+        "openssl"
+      ],
+      "license": [
+        "BSD-3-Clause-Modification"
+      ],
+      "name": "libevent",
+      "provides": [
+        "libevent-2.1.so=7-64",
+        "libevent_core-2.1.so=7-64",
+        "libevent_extra-2.1.so=7-64",
+        "libevent_openssl-2.1.so=7-64",
+        "libevent_pthreads-2.1.so=7-64"
+      ],
+      "version": "2.1.13-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libffi",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libffi",
+      "provides": [
+        "libffi.so=8-64"
+      ],
+      "version": "3.8.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libgcc",
+      "provides": [
+        "libgcc_s.so=1-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libgcrypt",
+      "depends": [
+        "libgpg-error",
+        "glibc"
+      ],
+      "license": [
+        "BSD-3-Clause",
+        "BSD-3-Clause OR GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "LGPL-2.0-or-later",
+        "LGPL-2.1-or-later",
+        "X11",
+        "LicenseRef-scancode-public-domain",
+        "LicenseRef-OCB1"
+      ],
+      "name": "libgcrypt",
+      "provides": [],
+      "version": "1.12.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libgfortran",
+      "provides": [
+        "libgfortran.so=5-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libgomp",
+      "provides": [
+        "libgomp.so=1-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libgpg-error",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "LGPL-2.1-or-later",
+        "BSD-3-Clause OR LGPL-2.1-or-later",
+        "FSFULLR",
+        "GPL-2.0-or-later"
+      ],
+      "name": "libgpg-error",
+      "provides": [],
+      "version": "1.61-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libhwasan",
+      "provides": [
+        "libhwasan.so=0-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libidn2",
+      "depends": [
+        "libunistring",
+        "libunistring.so=5-64"
+      ],
+      "license": [
+        "GPL2",
+        "LGPL3"
+      ],
+      "name": "libidn2",
+      "provides": [
+        "libidn2.so=0-64"
+      ],
+      "version": "2.3.8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libksba",
+      "depends": [
+        "bash",
+        "libgpg-error",
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-only",
+        "GPL-3.0-only",
+        "LGPL-3.0-only"
+      ],
+      "name": "libksba",
+      "provides": [],
+      "version": "1.8.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "openldap",
+      "depends": [
+        "glibc",
+        "libsasl",
+        "libsasl2.so=3-64",
+        "openssl",
+        "libcrypto.so=4-64"
+      ],
+      "license": [
+        "OLDAP-2.8"
+      ],
+      "name": "libldap",
+      "provides": [],
+      "version": "2.7.2-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "liblsan",
+      "provides": [
+        "liblsan.so=0-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "any",
+      "base": "libmakepkg-dropins",
+      "depends": [
+        "awk",
+        "bash",
+        "coreutils",
+        "findutils",
+        "grep",
+        "sed",
+        "binutils"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "libmakepkg-dropins",
+      "provides": [],
+      "version": "20-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libmd",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND CC-PDM-1.0"
+      ],
+      "name": "libmd",
+      "provides": [],
+      "version": "1.3.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libmnl",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL2.1"
+      ],
+      "name": "libmnl",
+      "provides": [],
+      "version": "1.0.5-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libmspack",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL-2.1-only"
+      ],
+      "name": "libmspack",
+      "provides": [
+        "libmspack.so=0-64"
+      ],
+      "version": "1:1.12-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnetfilter_conntrack",
+      "depends": [
+        "glibc",
+        "libnfnetlink",
+        "libmnl"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "libnetfilter_conntrack",
+      "provides": [],
+      "version": "1.1.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnfnetlink",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "name": "libnfnetlink",
+      "provides": [],
+      "version": "1.0.2-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnftnl",
+      "depends": [
+        "glibc",
+        "libmnl"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "libnftnl",
+      "provides": [],
+      "version": "1.3.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnghttp2",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libnghttp2",
+      "provides": [
+        "libnghttp2.so=14-64"
+      ],
+      "version": "1.71.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnghttp3",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libnghttp3",
+      "provides": [
+        "libnghttp3.so=9-64"
+      ],
+      "version": "1.19.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libngtcp2",
+      "depends": [
+        "glibc",
+        "openssl",
+        "libssl.so=4-64",
+        "gnutls"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libngtcp2",
+      "provides": [
+        "libngtcp2.so=16-64",
+        "libngtcp2_crypto_gnutls.so=8-64",
+        "libngtcp2_crypto_ossl.so=0-64"
+      ],
+      "version": "1.26.0-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnl",
+      "depends": [
+        "glibc",
+        "gcc-libs"
+      ],
+      "license": [
+        "LGPL-2.1-only"
+      ],
+      "name": "libnl",
+      "provides": [
+        "libnl-3.so=200-64",
+        "libnl-cli-3.so=200-64",
+        "libnl-genl-3.so=200-64",
+        "libnl-idiag-3.so=200-64",
+        "libnl-nf-3.so=200-64",
+        "libnl-route-3.so=200-64",
+        "libnl-xfrm-3.so=200-64"
+      ],
+      "version": "3.12.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libnsl",
+      "depends": [
+        "glibc",
+        "libtirpc"
+      ],
+      "license": [
+        "LGPL-2.1-only"
+      ],
+      "name": "libnsl",
+      "provides": [
+        "libnsl.so=3-64"
+      ],
+      "version": "2.0.1-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libobjc",
+      "provides": [
+        "libobjc.so=4-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "p11-kit",
+      "depends": [
+        "glibc",
+        "libffi",
+        "libtasn1"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "libp11-kit",
+      "provides": [
+        "libp11-kit.so=0-64"
+      ],
+      "version": "0.26.6-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libpcap",
+      "depends": [
+        "glibc",
+        "libnl",
+        "sh",
+        "libdbus-1.so=3-64"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "libpcap",
+      "provides": [
+        "libpcap.so=1-64"
+      ],
+      "version": "1.11.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libpsl",
+      "depends": [
+        "libidn2",
+        "libunistring",
+        "libidn2.so=0-64",
+        "libunistring.so=5-64"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libpsl",
+      "provides": [
+        "libpsl.so=5-64"
+      ],
+      "version": "0.21.5-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libquadmath",
+      "provides": [
+        "libquadmath.so=0-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libsasl",
+      "depends": [
+        "glibc",
+        "gdbm",
+        "libgdbm.so=6-64",
+        "openssl",
+        "libcrypto.so=4-64"
+      ],
+      "license": [
+        "BSD-3-Clause-Attribution"
+      ],
+      "name": "libsasl",
+      "provides": [
+        "libsasl2.so=3-64"
+      ],
+      "version": "2.1.28-6"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libseccomp",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL-2.1-only"
+      ],
+      "name": "libseccomp",
+      "provides": [
+        "libseccomp.so=2-64"
+      ],
+      "version": "2.6.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libsecret",
+      "depends": [
+        "glib2",
+        "glibc",
+        "libgcrypt",
+        "tpm2-tss"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libsecret",
+      "provides": [
+        "libsecret-1.so=0-64"
+      ],
+      "version": "0.21.8.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libsigc++",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libsigc++",
+      "provides": [
+        "libsigc++2.0=2.12.2",
+        "libsigc-2.0.so=0-64"
+      ],
+      "version": "2.12.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libssh2",
+      "depends": [
+        "glibc",
+        "openssl",
+        "zlib"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "libssh2",
+      "provides": [
+        "libssh2.so=1-64"
+      ],
+      "version": "1.11.1-8"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libstdc++",
+      "provides": [
+        "libstdc++.so=6-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "sysprof",
+      "depends": [],
+      "license": [
+        "BSD-2-Clause-Patent"
+      ],
+      "name": "libsysprof-capture",
+      "provides": [],
+      "version": "51.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libtasn1",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-3.0-or-later",
+        "LGPL-2.1-or-later",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libtasn1",
+      "provides": [],
+      "version": "4.21.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libtirpc",
+      "depends": [
+        "krb5",
+        "glibc"
+      ],
+      "license": [
+        "SISSL",
+        "BSD-3-Clause"
+      ],
+      "name": "libtirpc",
+      "provides": [],
+      "version": "1.3.8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libtool",
+      "depends": [
+        "sh",
+        "tar",
+        "glibc"
+      ],
+      "license": [
+        "LGPL-2.0-or-later WITH Libtool-exception"
+      ],
+      "name": "libtool",
+      "provides": [
+        "libltdl=2.6.2",
+        "libtool-multilib=2.6.2"
+      ],
+      "version": "2.6.2-5"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libtsan",
+      "provides": [
+        "libtsan.so=2-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "gcc",
+      "depends": [
+        "glibc>=2.27",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "GFDL-1.3-or-later"
+      ],
+      "name": "libubsan",
+      "provides": [
+        "libubsan.so=1-64"
+      ],
+      "version": "16.2.1+r23+gd564253eb6c8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libunistring",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later",
+        "LGPL-3.0-or-later"
+      ],
+      "name": "libunistring",
+      "provides": [
+        "libunistring.so=5-64"
+      ],
+      "version": "1.5-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "liburing",
+      "depends": [],
+      "license": [
+        "GPL-2.0-only WITH Linux-syscall-note OR MIT",
+        "LGPL-2.0-or-later",
+        "MIT"
+      ],
+      "name": "liburing",
+      "provides": [
+        "liburing.so=2-64",
+        "liburing-ffi.so=2-64"
+      ],
+      "version": "2.15-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libusb",
+      "depends": [
+        "glibc",
+        "systemd-libs",
+        "libudev.so=1-64"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "libusb",
+      "provides": [
+        "libusb-1.0.so=0-64"
+      ],
+      "version": "1.0.30-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libverto",
+      "depends": [
+        "glibc",
+        "libevent"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libverto",
+      "provides": [
+        "libverto.so=1-64",
+        "libverto-libevent.so=1-64",
+        "libverto-module-base"
+      ],
+      "version": "0.3.2-6"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libx11",
+      "depends": [
+        "libxcb",
+        "glibc",
+        "xorgproto"
+      ],
+      "license": [
+        "MIT AND X11"
+      ],
+      "name": "libx11",
+      "provides": [],
+      "version": "1.8.14-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxau",
+      "depends": [
+        "glibc",
+        "xorgproto"
+      ],
+      "license": [
+        "MIT-open-group"
+      ],
+      "name": "libxau",
+      "provides": [
+        "libXau.so=6-64"
+      ],
+      "version": "1.0.12-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxcb",
+      "depends": [
+        "xcb-proto",
+        "libxdmcp",
+        "libxau",
+        "glibc"
+      ],
+      "license": [
+        "X11"
+      ],
+      "name": "libxcb",
+      "provides": [],
+      "version": "1.17.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxcrypt",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "LGPL"
+      ],
+      "name": "libxcrypt",
+      "provides": [
+        "libcrypt.so=2-64"
+      ],
+      "version": "4.5.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxdmcp",
+      "depends": [
+        "glibc",
+        "xorgproto"
+      ],
+      "license": [
+        "MIT-open-group"
+      ],
+      "name": "libxdmcp",
+      "provides": [
+        "libXdmcp.so=6-64"
+      ],
+      "version": "1.1.5-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxext",
+      "depends": [
+        "libx11",
+        "glibc",
+        "xorgproto"
+      ],
+      "license": [
+        "LicenseRef-libxext"
+      ],
+      "name": "libxext",
+      "provides": [],
+      "version": "1.3.7-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxml2",
+      "depends": [
+        "bash",
+        "glibc",
+        "icu",
+        "readline",
+        "zlib",
+        "libicuuc.so=78-64"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libxml2",
+      "provides": [
+        "libxml2.so=16-64"
+      ],
+      "version": "2.15.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxslt",
+      "depends": [
+        "bash",
+        "glibc",
+        "libxml2"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libxslt",
+      "provides": [
+        "libxslt.so=1-64",
+        "libexslt.so=0-64"
+      ],
+      "version": "1.1.45-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libxss",
+      "depends": [
+        "libxext",
+        "libx11",
+        "glibc",
+        "xorgproto"
+      ],
+      "license": [
+        "X11"
+      ],
+      "name": "libxss",
+      "provides": [],
+      "version": "1.2.5-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "libyaml",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "libyaml",
+      "provides": [],
+      "version": "0.2.5-3"
+    },
+    {
+      "arch": "any",
+      "base": "licenses",
+      "depends": [],
+      "license": [
+        "LicenseRef-None"
+      ],
+      "name": "licenses",
+      "provides": [],
+      "version": "20240728-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "linux",
+      "depends": [
+        "coreutils",
+        "initramfs",
+        "kmod"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "linux",
+      "provides": [
+        "KSMBD-MODULE",
+        "NTSYNC-MODULE",
+        "VIRTUALBOX-GUEST-MODULES",
+        "WIREGUARD-MODULE"
+      ],
+      "version": "7.3.7.arch1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "linux-api-headers",
+      "depends": [],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "linux-api-headers",
+      "provides": [],
+      "version": "7.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "lmdb",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "custom:OpenLDAP"
+      ],
+      "name": "lmdb",
+      "provides": [],
+      "version": "0.9.35-1"
+    },
+    {
+      "arch": "any",
+      "base": "lsb-release",
+      "depends": [
+        "sh"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "lsb-release",
+      "provides": [],
+      "version": "2.0.r55.a25a4fc-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "lz4",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "lz4",
+      "provides": [
+        "liblz4.so=1-64"
+      ],
+      "version": "1:1.11.1-1"
+    },
+    {
+      "arch": "any",
+      "base": "mkinitcpio",
+      "depends": [
+        "awk",
+        "mkinitcpio-busybox",
+        "kmod",
+        "util-linux",
+        "libarchive",
+        "coreutils",
+        "bash",
+        "binutils",
+        "diffutils",
+        "findutils",
+        "grep",
+        "gzip",
+        "filesystem",
+        "zstd",
+        "systemd"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "mkinitcpio",
+      "provides": [
+        "initramfs"
+      ],
+      "version": "42.2-1"
+    },
+    {
+      "arch": "any",
+      "base": "mkinitcpio-archiso",
+      "depends": [
+        "bash",
+        "device-mapper",
+        "mkinitcpio"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "mkinitcpio-archiso",
+      "provides": [],
+      "version": "73-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "mkinitcpio-busybox",
+      "depends": [
+        "glibc",
+        "libxcrypt"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "name": "mkinitcpio-busybox",
+      "provides": [],
+      "version": "1.36.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "mpdecimal",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "BSD-2-Clause"
+      ],
+      "name": "mpdecimal",
+      "provides": [],
+      "version": "4.0.1-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "mpfr",
+      "depends": [
+        "glibc",
+        "gmp"
+      ],
+      "license": [
+        "GPL-3.0-or-later",
+        "LGPL-3.0-or-later"
+      ],
+      "name": "mpfr",
+      "provides": [
+        "libmpfr.so=6-64"
+      ],
+      "version": "4.2.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "ncurses",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libstdc++"
+      ],
+      "license": [
+        "MIT-open-group"
+      ],
+      "name": "ncurses",
+      "provides": [
+        "libncurses++w.so=6-64",
+        "libformw.so=6-64",
+        "libmenuw.so=6-64",
+        "libpanelw.so=6-64",
+        "libncursesw.so=6-64"
+      ],
+      "version": "6.6-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "nettle",
+      "depends": [
+        "glibc",
+        "gmp"
+      ],
+      "license": [
+        "LGPL-3.0-or-later OR GPL-2.0-or-later"
+      ],
+      "name": "nettle",
+      "provides": [
+        "libnettle.so=9-64",
+        "libhogweed.so=7-64"
+      ],
+      "version": "4.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "nftables",
+      "depends": [
+        "glibc",
+        "gmp",
+        "jansson",
+        "libmnl",
+        "libnftnl",
+        "readline"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "nftables",
+      "provides": [],
+      "version": "1:1.1.7-3"
+    },
+    {
+      "arch": "x86_64",
+      "base": "npth",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "npth",
+      "provides": [
+        "libnpth.so=0-64"
+      ],
+      "version": "1.8-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "nspr",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "MPL-2.0"
+      ],
+      "name": "nspr",
+      "provides": [],
+      "version": "4.41-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "nss",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libstdc++",
+        "nspr",
+        "p11-kit",
+        "sh",
+        "sqlite"
+      ],
+      "license": [
+        "MPL-2.0"
+      ],
+      "name": "nss",
+      "provides": [],
+      "version": "3.135-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "numactl",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-only",
+        "LGPL-2.1-only"
+      ],
+      "name": "numactl",
+      "provides": [
+        "libnuma.so=1-64"
+      ],
+      "version": "2.0.19-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "open-vm-tools",
+      "depends": [
+        "fuse3",
+        "icu",
+        "iproute2",
+        "libdnet",
+        "libmspack",
+        "libsigc++",
+        "libxss",
+        "lsb-release",
+        "procps-ng",
+        "uriparser",
+        "which",
+        "xmlsec"
+      ],
+      "license": [
+        "LGPL-2.1-only"
+      ],
+      "name": "open-vm-tools",
+      "provides": [],
+      "version": "6:13.1.10-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "openbsd-netcat",
+      "depends": [
+        "glibc",
+        "libbsd"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-3-Clause"
+      ],
+      "name": "openbsd-netcat",
+      "provides": [
+        "netcat"
+      ],
+      "version": "1.239_1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "openssh",
+      "depends": [
+        "glibc",
+        "krb5",
+        "libkrb5.so=3-64",
+        "libgssapi_krb5.so=2-64",
+        "libedit",
+        "libedit.so=0-64",
+        "libxcrypt",
+        "libcrypt.so=2-64",
+        "openssl",
+        "libcrypto.so=4-64",
+        "pam",
+        "libpam.so=0-64",
+        "zlib",
+        "libz.so=1-64"
+      ],
+      "license": [
+        "0BSD",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "LicenseRef-Public-Domain",
+        "MIT"
+      ],
+      "name": "openssh",
+      "provides": [],
+      "version": "10.6p2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "openssl",
+      "depends": [
+        "brotli",
+        "glibc",
+        "zlib",
+        "zstd"
+      ],
+      "license": [
+        "Apache-2.0"
+      ],
+      "name": "openssl",
+      "provides": [
+        "libcrypto.so=4-64",
+        "libssl.so=4-64"
+      ],
+      "version": "4.1.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "openssl-3",
+      "depends": [
+        "brotli",
+        "glibc",
+        "zlib",
+        "zstd"
+      ],
+      "license": [
+        "Apache-2.0"
+      ],
+      "name": "openssl-3",
+      "provides": [
+        "libcrypto.so=3-64",
+        "libssl.so=3-64"
+      ],
+      "version": "3.5.10-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "p11-kit",
+      "depends": [
+        "coreutils",
+        "glibc",
+        "libtasn1",
+        "libp11-kit=0.26.6-1",
+        "libp11-kit.so=0-64"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "p11-kit",
+      "provides": [],
+      "version": "0.26.6-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pacman",
+      "depends": [
+        "bash",
+        "coreutils",
+        "curl",
+        "libcurl.so=4-64",
+        "gawk",
+        "gettext",
+        "glibc",
+        "gnupg",
+        "gpgme",
+        "libgpgme.so=45-64",
+        "grep",
+        "libarchive",
+        "libarchive.so=13-64",
+        "openssl",
+        "libcrypto.so=4-64",
+        "pacman-mirrorlist",
+        "systemd",
+        "libmakepkg-dropins"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "pacman",
+      "provides": [
+        "libalpm.so=16-64"
+      ],
+      "version": "7.1.0.r9.g54d9411-4"
+    },
+    {
+      "arch": "any",
+      "base": "pacman-mirrorlist",
+      "depends": [],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "pacman-mirrorlist",
+      "provides": [],
+      "version": "20260610-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pam",
+      "depends": [
+        "audit",
+        "glibc",
+        "libaudit.so=1-64",
+        "libcrypt.so=2-64",
+        "libnsl",
+        "libtirpc",
+        "libxcrypt",
+        "pambase",
+        "systemd-libs"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "pam",
+      "provides": [
+        "libpam.so=0-64",
+        "libpamc.so=0-64",
+        "libpam_misc.so=0-64"
+      ],
+      "version": "1.7.3-1"
+    },
+    {
+      "arch": "any",
+      "base": "pambase",
+      "depends": [],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "pambase",
+      "provides": [],
+      "version": "20260616-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pciutils",
+      "depends": [
+        "glibc",
+        "hwdata",
+        "kmod",
+        "systemd-libs"
+      ],
+      "license": [
+        "GPL-2.0-only"
+      ],
+      "name": "pciutils",
+      "provides": [],
+      "version": "3.15.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pcre2",
+      "depends": [
+        "bzip2",
+        "glibc",
+        "readline",
+        "zlib"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-3-Clause WITH PCRE2-exception"
+      ],
+      "name": "pcre2",
+      "provides": [
+        "libpcre2-8.so=0-64",
+        "libpcre2-16.so=0-64",
+        "libpcre2-32.so=0-64",
+        "libpcre2-posix.so=3-64"
+      ],
+      "version": "10.49-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pinentry",
+      "depends": [
+        "glibc",
+        "ncurses",
+        "libassuan",
+        "libsecret",
+        "glib2",
+        "libglib-2.0.so=0-64",
+        "libncursesw.so=6-64",
+        "libsecret-1.so=0-64"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "name": "pinentry",
+      "provides": [],
+      "version": "1.3.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "popt",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "custom"
+      ],
+      "name": "popt",
+      "provides": [],
+      "version": "1.19-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "procps-ng",
+      "depends": [
+        "glibc",
+        "ncurses",
+        "libncursesw.so=6-64",
+        "systemd-libs"
+      ],
+      "license": [
+        "GPL",
+        "LGPL"
+      ],
+      "name": "procps-ng",
+      "provides": [
+        "procps",
+        "sysvinit-tools",
+        "libproc2.so=1-64"
+      ],
+      "version": "4.0.7-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "psmisc",
+      "depends": [
+        "ncurses"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "name": "psmisc",
+      "provides": [],
+      "version": "23.7-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "pv",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "pv",
+      "provides": [],
+      "version": "1.12.7-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "python",
+      "depends": [
+        "bzip2",
+        "expat",
+        "gdbm",
+        "libffi",
+        "libnsl",
+        "libxcrypt",
+        "openssl-3",
+        "zlib",
+        "tzdata",
+        "mpdecimal",
+        "zstd"
+      ],
+      "license": [
+        "PSF-2.0"
+      ],
+      "name": "python",
+      "provides": [
+        "python3",
+        "python-externally-managed"
+      ],
+      "version": "3.14.10-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-attrs",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-attrs",
+      "provides": [],
+      "version": "26.1.0-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-certifi",
+      "depends": [
+        "ca-certificates",
+        "python"
+      ],
+      "license": [
+        "MPL-2.0"
+      ],
+      "name": "python-certifi",
+      "provides": [],
+      "version": "2026.11.20-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-charset-normalizer",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-charset-normalizer",
+      "provides": [],
+      "version": "3.5.1-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-configobj",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-configobj",
+      "provides": [],
+      "version": "5.0.9-6"
+    },
+    {
+      "arch": "any",
+      "base": "python-idna",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-idna",
+      "provides": [],
+      "version": "3.21-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-jinja",
+      "depends": [
+        "python",
+        "python-markupsafe"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-jinja",
+      "provides": [],
+      "version": "1:3.1.6-3"
+    },
+    {
+      "arch": "any",
+      "base": "python-jsonpatch",
+      "depends": [
+        "python-jsonpointer"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-jsonpatch",
+      "provides": [],
+      "version": "1.48-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-jsonpointer",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-jsonpointer",
+      "provides": [],
+      "version": "3.12-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-jsonschema",
+      "depends": [
+        "python",
+        "python-attrs",
+        "python-referencing",
+        "python-jsonschema-specifications"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-jsonschema",
+      "provides": [],
+      "version": "4.26.0-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-jsonschema-specifications",
+      "depends": [
+        "python",
+        "python-referencing"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-jsonschema-specifications",
+      "provides": [],
+      "version": "2025.9.1-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "python-markupsafe",
+      "depends": [
+        "glibc",
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-markupsafe",
+      "provides": [],
+      "version": "3.0.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "python-netifaces",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-netifaces",
+      "provides": [],
+      "version": "0.11.0-9"
+    },
+    {
+      "arch": "any",
+      "base": "python-oauthlib",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-oauthlib",
+      "provides": [],
+      "version": "4.0.1-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-pyserial",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "name": "python-pyserial",
+      "provides": [],
+      "version": "3.5-9"
+    },
+    {
+      "arch": "any",
+      "base": "python-referencing",
+      "depends": [
+        "python",
+        "python-attrs",
+        "python-rpds-py"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-referencing",
+      "provides": [],
+      "version": "0.37.0-4"
+    },
+    {
+      "arch": "any",
+      "base": "python-requests",
+      "depends": [
+        "ca-certificates",
+        "python",
+        "python-charset-normalizer",
+        "python-idna",
+        "python-urllib3",
+        "python-certifi"
+      ],
+      "license": [
+        "Apache-2.0"
+      ],
+      "name": "python-requests",
+      "provides": [],
+      "version": "2.34.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "python-rpds-py",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-rpds-py",
+      "provides": [],
+      "version": "2026.11.1-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-typing_extensions",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "Python-2.0.1"
+      ],
+      "name": "python-typing_extensions",
+      "provides": [],
+      "version": "4.16.0-1"
+    },
+    {
+      "arch": "any",
+      "base": "python-urllib3",
+      "depends": [
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-urllib3",
+      "provides": [],
+      "version": "2.8.0-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "python-yaml",
+      "depends": [
+        "glibc",
+        "libyaml",
+        "python"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "python-yaml",
+      "provides": [
+        "python-pyyaml"
+      ],
+      "version": "6.0.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "qemu",
+      "depends": [
+        "glib2",
+        "libglib-2.0.so=0-64",
+        "libgcc",
+        "libgmodule-2.0.so=0-64",
+        "glibc",
+        "liburing",
+        "liburing.so=2-64",
+        "numactl",
+        "libnuma.so=1-64",
+        "sh",
+        "systemd-libs",
+        "libudev.so=1-64"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-2-Clause-Patent",
+        "BSD-3-Clause",
+        "CC0-1.0",
+        "FSFAP",
+        "GPL-1.0-or-later",
+        "GPL-2.0-only",
+        "GPL-2.0-only WITH Linux-syscall-note",
+        "GPL-2.0-only WITH Linux-syscall-note OR BSD-2-Clause",
+        "GPL-2.0-only WITH Linux-syscall-note OR BSD-3-Clause",
+        "GPL-2.0-or-later",
+        "GPL-2.0-or-later OR BSD-3-Clause",
+        "GPL-2.0-or-later WITH Linux-syscall-note",
+        "ISC",
+        "LGPL-2.1-only OR BSD-3-Clause",
+        "LGPL-2.0-or-later",
+        "LGPL-2.1-or-later",
+        "LicenseRef-Public-Domain",
+        "MIT"
+      ],
+      "name": "qemu-guest-agent",
+      "provides": [],
+      "version": "11.1.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "readline",
+      "depends": [
+        "glibc",
+        "libncursesw.so=6-64",
+        "ncurses"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "readline",
+      "provides": [
+        "libhistory.so=8-64",
+        "libreadline.so=8-64"
+      ],
+      "version": "8.3.6-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "run-parts",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "run-parts",
+      "provides": [],
+      "version": "5.24-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "sed",
+      "depends": [
+        "glibc",
+        "acl"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "sed",
+      "provides": [],
+      "version": "4.10-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "shadow",
+      "depends": [
+        "glibc",
+        "acl",
+        "libacl.so=1-64",
+        "audit",
+        "libaudit.so=1-64",
+        "libxcrypt",
+        "libcrypt.so=2-64",
+        "pam",
+        "libpam.so=0-64",
+        "libpam_misc.so=0-64"
+      ],
+      "license": [
+        "0BSD",
+        "BSD-3-Clause"
+      ],
+      "name": "shadow",
+      "provides": [],
+      "version": "4.20.4.arch1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "sqlite",
+      "depends": [
+        "readline",
+        "zlib",
+        "glibc"
+      ],
+      "license": [
+        "LicenseRef-Sqlite"
+      ],
+      "name": "sqlite",
+      "provides": [
+        "sqlite3=3.54.1",
+        "libsqlite3.so=0-64"
+      ],
+      "version": "3.54.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "sudo",
+      "depends": [
+        "glibc",
+        "openssl",
+        "pam",
+        "libldap",
+        "zlib",
+        "libcrypto.so=4-64",
+        "libssl.so=4-64"
+      ],
+      "license": [
+        "custom"
+      ],
+      "name": "sudo",
+      "provides": [],
+      "version": "1.9.17.p2-7"
+    },
+    {
+      "arch": "x86_64",
+      "base": "syslinux",
+      "depends": [],
+      "license": [
+        "GPL-2.0-or-later"
+      ],
+      "name": "syslinux",
+      "provides": [],
+      "version": "6.04.pre3.r3.g05ac953c-5"
+    },
+    {
+      "arch": "x86_64",
+      "base": "systemd",
+      "depends": [
+        "systemd-libs=262.2",
+        "acl",
+        "bash",
+        "cryptsetup",
+        "dbus",
+        "dbus-units",
+        "glibc",
+        "kbd",
+        "kmod",
+        "hwdata",
+        "libgcrypt",
+        "libxcrypt",
+        "libidn2",
+        "lz4",
+        "pam",
+        "libelf",
+        "libgcc",
+        "libseccomp",
+        "util-linux",
+        "xz",
+        "pcre2",
+        "audit",
+        "openssl"
+      ],
+      "license": [
+        "LGPL-2.1-or-later",
+        "CC0-1.0",
+        "GPL-2.0-or-later",
+        "MIT-0"
+      ],
+      "name": "systemd",
+      "provides": [
+        "nss-myhostname",
+        "systemd-tools=262.2",
+        "udev=262.2"
+      ],
+      "version": "262.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "systemd",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libgcc_s.so=1-64",
+        "libgcrypt",
+        "lz4",
+        "xz",
+        "zstd"
+      ],
+      "license": [
+        "LGPL-2.1-or-later",
+        "CC0-1.0",
+        "GPL-2.0-or-later WITH Linux-syscall-note"
+      ],
+      "name": "systemd-libs",
+      "provides": [
+        "libsystemd",
+        "libsystemd.so=0-64",
+        "libudev.so=1-64"
+      ],
+      "version": "262.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "systemd",
+      "depends": [
+        "systemd=262.2"
+      ],
+      "license": [
+        "LGPL-2.1-or-later"
+      ],
+      "name": "systemd-sysvcompat",
+      "provides": [],
+      "version": "262.2-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "tar",
+      "depends": [
+        "glibc",
+        "acl"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "tar",
+      "provides": [],
+      "version": "1.35-5"
+    },
+    {
+      "arch": "x86_64",
+      "base": "tpm2-tss",
+      "depends": [
+        "curl",
+        "glibc",
+        "json-c",
+        "openssl",
+        "util-linux-libs",
+        "libjson-c.so=5-64"
+      ],
+      "license": [
+        "BSD-2-Clause"
+      ],
+      "name": "tpm2-tss",
+      "provides": [
+        "libtss2-esys.so=0-64",
+        "libtss2-fapi.so=1-64",
+        "libtss2-mu.so=0-64",
+        "libtss2-rc.so=0-64",
+        "libtss2-sys.so=1-64",
+        "libtss2-tcti-null.so=0-64",
+        "libtss2-tctildr.so=0-64"
+      ],
+      "version": "4.2.2s-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "tzdata",
+      "depends": [],
+      "license": [
+        "LicenseRef-tz"
+      ],
+      "name": "tzdata",
+      "provides": [],
+      "version": "2026f-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "uriparser",
+      "depends": [],
+      "license": [
+        "custom"
+      ],
+      "name": "uriparser",
+      "provides": [],
+      "version": "1.0.3-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "util-linux",
+      "depends": [
+        "util-linux-libs=2.42.4",
+        "coreutils",
+        "file",
+        "libmagic.so=1-64",
+        "glibc",
+        "libcap-ng",
+        "libgcc",
+        "libgcc_s.so=1-64",
+        "libxcrypt",
+        "libcrypt.so=2-64",
+        "ncurses",
+        "libncursesw.so=6-64",
+        "pam",
+        "readline",
+        "shadow",
+        "systemd-libs",
+        "libsystemd.so=0-64",
+        "libudev.so=1-64",
+        "zlib"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-4-Clause-UC",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "GPL-3.0-or-later",
+        "ISC",
+        "LGPL-2.1-or-later",
+        "LicenseRef-PublicDomain"
+      ],
+      "name": "util-linux",
+      "provides": [
+        "rfkill",
+        "hardlink"
+      ],
+      "version": "2.42.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "util-linux",
+      "depends": [
+        "glibc",
+        "sqlite"
+      ],
+      "license": [
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-4-Clause-UC",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "GPL-3.0-or-later",
+        "ISC",
+        "LGPL-2.1-or-later",
+        "LicenseRef-PublicDomain"
+      ],
+      "name": "util-linux-libs",
+      "provides": [
+        "libutil-linux",
+        "libblkid.so=1-64",
+        "libfdisk.so=1-64",
+        "libmount.so=1-64",
+        "libsmartcols.so=1-64",
+        "libuuid.so=1-64"
+      ],
+      "version": "2.42.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "virtualbox",
+      "depends": [
+        "glibc",
+        "pam",
+        "libpam.so=0-64",
+        "zlib",
+        "libz.so=1-64",
+        "VIRTUALBOX-GUEST-MODULES"
+      ],
+      "license": [
+        "GPL-3.0-only AND (GPL-3.0-only OR CDDL-1.0)"
+      ],
+      "name": "virtualbox-guest-utils-nox",
+      "provides": [],
+      "version": "7.2.22-2"
+    },
+    {
+      "arch": "x86_64",
+      "base": "which",
+      "depends": [
+        "bash",
+        "glibc"
+      ],
+      "license": [
+        "GPL-3.0-or-later"
+      ],
+      "name": "which",
+      "provides": [],
+      "version": "2.25-1"
+    },
+    {
+      "arch": "any",
+      "base": "xcb-proto",
+      "depends": [],
+      "license": [
+        "X11-distribute-modifications-variant"
+      ],
+      "name": "xcb-proto",
+      "provides": [],
+      "version": "1.17.0-4"
+    },
+    {
+      "arch": "x86_64",
+      "base": "xmlsec",
+      "depends": [
+        "libxslt",
+        "openssl",
+        "gnutls",
+        "nss",
+        "libltdl",
+        "nspr",
+        "libxml2",
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "MIT"
+      ],
+      "name": "xmlsec",
+      "provides": [
+        "libxmlsec1.so=10313-64",
+        "libxmlsec1-openssl.so=10313-64",
+        "libxmlsec1-nss.so=10313-64",
+        "libxmlsec1-gnutls.so=10313-64"
+      ],
+      "version": "1.3.13-2"
+    },
+    {
+      "arch": "any",
+      "base": "xorgproto",
+      "depends": [],
+      "license": [
+        "BSD-2-Clause",
+        "HPND",
+        "HPND-sell-variant",
+        "ICU",
+        "MIT",
+        "MIT-open-group",
+        "SGI-B-2.0",
+        "SMLNJ",
+        "X11",
+        "X11-distribute-modifications-variant"
+      ],
+      "name": "xorgproto",
+      "provides": [],
+      "version": "2026.1-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "xz",
+      "depends": [
+        "glibc",
+        "sh"
+      ],
+      "license": [
+        "GPL-2.0-or-later AND 0BSD AND LicenseRef-Public-Domain AND LGPL-2.1-or-later"
+      ],
+      "name": "xz",
+      "provides": [
+        "liblzma.so=5-64"
+      ],
+      "version": "5.8.5-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "zlib",
+      "depends": [
+        "glibc"
+      ],
+      "license": [
+        "Zlib"
+      ],
+      "name": "zlib",
+      "provides": [
+        "libz.so=1-64"
+      ],
+      "version": "1:1.4-1"
+    },
+    {
+      "arch": "x86_64",
+      "base": "zstd",
+      "depends": [
+        "glibc",
+        "libgcc",
+        "libstdc++",
+        "zlib",
+        "xz",
+        "lz4"
+      ],
+      "license": [
+        "BSD-3-Clause",
+        "GPL-2.0-only"
+      ],
+      "name": "zstd",
+      "provides": [
+        "libzstd.so=1-64"
+      ],
+      "version": "1.6.0-1"
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "kind": "pacman-local",
+    "label": "anvex-live-0.1.0-dev"
+  }
+}

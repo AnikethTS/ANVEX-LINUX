@@ -29,6 +29,7 @@ OVMF_VARS*.fd
 *.pem
 *.key
 *.gpg
+repositories/signing/dev-snapshot.homedir/
 
 # Editor and OS noise
 .idea/

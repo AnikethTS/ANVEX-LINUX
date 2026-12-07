@@ -5,8 +5,10 @@ ANVEX publishes pacman repositories. The groups are `anvex-core`, `anvex-desktop
 | Path | Contents |
 |---|---|
 | `upstream/sync/` | Records of Arch package versions ANVEX has synchronized. |
-| `upstream/snapshots/` | Immutable candidate snapshots. |
-| `stable/`, `testing/`, `rolling/` | Channel metadata for promoted snapshots. |
-| `signing/` | Signing policy. Private keys are never stored here. |
+| `upstream/snapshots/` | Immutable candidate snapshots. The directory name is the sha256 of the package set. |
+| `stable/`, `testing/`, `rolling/` | Channel pointers. A pointer names one snapshot. It is replaced with one atomic rename. |
+| `signing/` | Public development key and signing policy. Private keys are never stored here. |
 
-Snapshot format and atomic promotion are proposed in ADR-008 and ADR-009. Those directories stay empty until that design is implemented.
+The first candidate is the package set installed in the ANVEX 0.1.0-dev live image. Its manifest is signed with the development snapshot key. It is not on the stable channel. Stable promotion still requires the testing pointer, a named approval, and the QEMU install and upgrade run described in ADR-009.
+
+Create, check, sign, and promote with `release/promotion/snapshot.py`.

@@ -20,13 +20,15 @@ A package has one history. The channel records which snapshot a user is subscrib
 
 ## Snapshot contents
 
-A snapshot records the exact package versions and the repository database state. ANVEX keeps the artifacts required to rebuild and to support that snapshot. Manifests, checksums, provenance, SBOMs, and test results stay with it.
+A snapshot records the exact package names, versions, dependencies, and provides from a pacman local database. The snapshot id is the sha256 of that package list. `release/promotion/snapshot.py` refuses a set whose dependencies are not satisfied inside the set.
 
-The on-disk format is proposed in ADR-008. Directories under `repositories/` are reserved for that format.
+The first candidate is the 204 packages installed in the ANVEX 0.1.0-dev live image, under `repositories/upstream/snapshots/`. The manifest is signed with the development snapshot key. The original `.pkg.tar.zst` files are not in git. A pacman repository database for those files is still to be published.
 
 ## Promotion
 
-ADR-009 proposes the path from an upstream sync to an atomic stable publish, with a human approval after testing. Promotion tooling will live in `release/promotion/`.
+`snapshot.py promote` writes `pointer.json` for a channel with one atomic replace. Testing and rolling accept a signed, coherent snapshot. Stable accepts that snapshot only when testing already points at it and the command includes an approval name.
+
+The live-image snapshot has not been promoted. ADR-009 still requires a QEMU install, upgrade, and rollback of the snapshot before stable.
 
 ## Legal and mirror shape
 
