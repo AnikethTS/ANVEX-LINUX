@@ -1,0 +1,9 @@
+NAME="ANVEX Linux"
+PRETTY_NAME="ANVEX Linux"
+ID=anvex
+ID_LIKE=arch
+VERSION_ID=0.1.0-dev
+VERSION_CODENAME=first-boot
+BUILD_ID=live
+HOME_URL="https://github.com/AnikethTS/ANVEX-LINUX"
+ANSI_COLOR="0;38;2;67;139;255"

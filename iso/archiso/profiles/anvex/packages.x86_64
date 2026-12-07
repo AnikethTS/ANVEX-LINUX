@@ -1,0 +1,15 @@
+# Live image for archiso 92 baseline, branded as ANVEX.
+# The live kernel is Arch's current linux package. The installed system default
+# remains linux-lts; that choice is applied by the installer, which is a later milestone.
+base
+cloud-init
+hyperv
+linux
+mkinitcpio
+mkinitcpio-archiso
+open-vm-tools
+openssh
+pv
+qemu-guest-agent
+syslinux
+virtualbox-guest-utils-nox

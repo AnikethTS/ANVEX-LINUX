@@ -37,9 +37,21 @@ Inside the guest, after the install plan is reviewed, the Phase 2 toolchain is:
 
 Install those in the guest. Ask before installing them on the workstation, and say why root is required.
 
-Mount this repository into the guest, or clone it there. Build the ISO inside the guest. Boot the resulting image with QEMU, using the guest's OVMF firmware (on Arch that is typically `/usr/share/edk2/x64/OVMF_CODE.4m.fd`). Keep a fresh `OVMF_VARS` file per VM so firmware state stays disposable.
+Mount this repository into the guest, or clone it there. From the repository root:
 
-The archiso profile and the exact QEMU invocation land with the First Boot work. They are not in the tree yet.
+```bash
+bash iso/build-container.sh
+bash iso/boot-qemu.sh iso/out/anvex-linux-*.iso bios
+bash iso/boot-qemu.sh iso/out/anvex-linux-*.iso uefi
+```
+
+`iso/build-container.sh` runs `mkarchiso` in a disposable Arch container. On a machine that already has archiso and grub, the same profile builds with:
+
+```bash
+sudo mkarchiso -v -w iso/work -o iso/out iso/archiso/profiles/anvex
+```
+
+See [iso/README.md](../iso/README.md) for what the live image contains.
 
 ## What stays off the host
 
