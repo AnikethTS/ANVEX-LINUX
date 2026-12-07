@@ -23,4 +23,5 @@ bootstrap_tarball_compression=(xz -9e)
 file_permissions=(
   ["/etc/shadow"]="0:0:400"
   ["/usr/local/bin/anvex-live-info"]="0:0:755"
+  ["/usr/local/bin/anvex-install"]="0:0:755"
 )

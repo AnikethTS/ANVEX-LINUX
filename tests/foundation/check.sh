@@ -107,7 +107,7 @@ for needle in ('iso_name="anvex-linux"', 'install_dir="anvex"', "uefi.grub", "bi
         errors.append(f"profiledef.sh missing {needle}")
 
 packages = root.joinpath("iso/archiso/profiles/anvex/packages.x86_64").read_text().splitlines()
-for name in ("base", "linux", "mkinitcpio-archiso", "qemu-guest-agent", "openssh"):
+for name in ("base", "linux", "mkinitcpio-archiso", "qemu-guest-agent", "openssh", "arch-install-scripts", "btrfs-progs", "dosfstools"):
     if name not in packages:
         errors.append(f"live package list missing {name}")
 
@@ -144,4 +144,5 @@ if [[ "$fail" -ne 0 ]]; then
 fi
 
 python3 tests/packages/test_snapshot.py
+bash tests/installer/test_guard.sh
 echo "foundation check passed ($version)"

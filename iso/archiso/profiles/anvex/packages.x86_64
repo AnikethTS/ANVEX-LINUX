@@ -13,3 +13,6 @@ pv
 qemu-guest-agent
 syslinux
 virtualbox-guest-utils-nox
+arch-install-scripts
+btrfs-progs
+dosfstools

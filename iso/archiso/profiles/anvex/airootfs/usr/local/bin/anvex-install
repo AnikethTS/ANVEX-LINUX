@@ -1,0 +1,187 @@
+#!/bin/bash
+# Install ANVEX onto a whole disk. Nothing is written unless --confirm is present.
+# The graphical installer is later. This engine is the part that can be tested
+# on a disposable virtual disk.
+set -euo pipefail
+
+disk=""
+confirm=0
+test_autologin=0
+
+usage() {
+    echo "usage: anvex-install --disk /dev/vda [--confirm] [--test-autologin]" >&2
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --disk)
+            disk="${2:-}"
+            shift 2
+            ;;
+        --confirm)
+            confirm=1
+            shift
+            ;;
+        --test-autologin)
+            test_autologin=1
+            shift
+            ;;
+        *)
+            usage
+            exit 1
+            ;;
+    esac
+done
+
+if [[ -z "${disk}" ]]; then
+    usage
+    exit 1
+fi
+
+case "${disk}" in
+    /dev/sr*|/dev/loop*)
+        echo "refusing ${disk}: that device is the live medium" >&2
+        exit 1
+        ;;
+    /dev/vd[a-z]|/dev/sd[a-z]|/dev/nvme[0-9]n[0-9])
+        ;;
+    *)
+        echo "refusing ${disk}: give a whole disk such as /dev/vda" >&2
+        exit 1
+        ;;
+esac
+
+if [[ "${disk}" == /dev/nvme* ]]; then
+    esp="${disk}p1"
+    rootp="${disk}p2"
+else
+    esp="${disk}1"
+    rootp="${disk}2"
+fi
+
+cat <<EOF
+ANVEX install plan
+  disk: ${disk}
+  erase: the partition table on ${disk}
+  ESP: ${esp} 512MiB FAT32
+  root: ${rootp} btrfs subvolumes @, @home, @snapshots
+  bootloader: systemd-boot
+  kernel: linux-lts
+  recovery: read-only subvolume @snapshots/install after the files are in place
+EOF
+
+if [[ "${confirm}" -ne 1 ]]; then
+    echo "no changes written. Re-run with --confirm to erase ${disk}." >&2
+    exit 2
+fi
+
+if [[ ! -b "${disk}" ]]; then
+    echo "refusing ${disk}: not a block device" >&2
+    exit 1
+fi
+
+echo "ANVEX_INSTALL_STAGE partition"
+wipefs -a "${disk}"
+sfdisk "${disk}" <<EOF
+label: gpt
+,512MiB,U
+,,
+EOF
+udevadm settle || true
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+    if [[ -b "${esp}" && -b "${rootp}" ]]; then
+        break
+    fi
+    sleep 1
+done
+if [[ ! -b "${esp}" || ! -b "${rootp}" ]]; then
+    echo "partitions did not appear for ${disk}" >&2
+    exit 1
+fi
+
+mkfs.fat -F 32 -n ANVEX_EFI "${esp}"
+mkfs.btrfs -f -L anvex "${rootp}"
+mount "${rootp}" /mnt
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+btrfs subvolume create /mnt/@snapshots
+umount /mnt
+mount -o subvol=@,compress=zstd "${rootp}" /mnt
+mkdir -p /mnt/boot /mnt/home
+mount "${esp}" /mnt/boot
+mount -o subvol=@home,compress=zstd "${rootp}" /mnt/home
+
+echo "ANVEX_INSTALL_STAGE packages"
+if ! grep -q '^Server ' /etc/pacman.d/mirrorlist; then
+    printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >/etc/pacman.d/mirrorlist
+fi
+if ! getent hosts geo.mirror.pkgbuild.com >/dev/null; then
+    printf 'nameserver 10.0.2.3\nnameserver 1.1.1.1\n' >/etc/resolv.conf
+fi
+if [[ ! -f /etc/pacman.d/gnupg/trustdb.gpg ]]; then
+    echo "ANVEX_INSTALL_STAGE keyring"
+    pacman-key --init
+    pacman-key --populate archlinux
+fi
+pacstrap -c /mnt base linux-lts btrfs-progs dosfstools
+genfstab -U /mnt >>/mnt/etc/fstab
+root_uuid="$(blkid -s UUID -o value "${rootp}")"
+esp_uuid="$(blkid -s UUID -o value "${esp}")"
+cat >>/mnt/etc/fstab <<EOF
+UUID=${root_uuid} /.snapshots btrfs subvol=@snapshots,compress=zstd 0 0
+EOF
+
+echo "ANVEX_INSTALL_STAGE system"
+cat >/mnt/etc/hostname <<EOF
+anvex
+EOF
+cat >/mnt/etc/os-release <<EOF
+NAME="ANVEX Linux"
+PRETTY_NAME="ANVEX Linux"
+ID=anvex
+ID_LIKE=arch
+VERSION_ID=0.1.0-dev
+BUILD_ID=installed
+HOME_URL="https://github.com/AnikethTS/ANVEX-LINUX"
+EOF
+mkdir -p /mnt/etc/mkinitcpio.conf.d
+cat >/mnt/etc/mkinitcpio.conf.d/anvex.conf <<EOF
+MODULES=(btrfs)
+HOOKS=(base udev autodetect modconf keyboard block filesystems fsck)
+EOF
+mkdir -p /mnt/boot/loader/entries
+cat >/mnt/boot/loader/loader.conf <<EOF
+default anvex.conf
+timeout 3
+EOF
+cat >/mnt/boot/loader/entries/anvex.conf <<EOF
+title ANVEX Linux
+linux /vmlinuz-linux-lts
+initrd /initramfs-linux-lts.img
+options root=UUID=${root_uuid} rootflags=subvol=@ rw console=tty0 console=ttyS0,115200
+EOF
+
+if [[ "${test_autologin}" -eq 1 ]]; then
+    mkdir -p /mnt/etc/systemd/system/serial-getty@ttyS0.service.d
+    cat >/mnt/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf <<EOF
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --noreset --noclear --autologin root --keep-baud 115200,57600,38400,9600 - \${TERM}
+EOF
+    cat >/mnt/root/.bash_profile <<EOF
+echo ANVEX_INSTALLED_READY
+findmnt -n -o FSTYPE,SOURCE,OPTIONS / | sed 's/^/ANVEX_ROOT /'
+btrfs subvolume list / | sed 's/^/ANVEX_SUBVOL /'
+EOF
+fi
+
+arch-chroot /mnt bash -c 'mkinitcpio -P && bootctl install && systemctl set-default multi-user.target'
+
+echo "ANVEX_INSTALL_STAGE snapshot"
+mkdir -p /mnt/.snapshots
+mount -o subvol=@snapshots "${rootp}" /mnt/.snapshots
+btrfs subvolume snapshot -r /mnt /mnt/.snapshots/install
+umount /mnt/.snapshots
+
+sync
+echo "ANVEX_INSTALL_DONE ${disk} esp=${esp_uuid} root=${root_uuid}"
