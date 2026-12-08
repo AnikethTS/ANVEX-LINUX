@@ -34,15 +34,17 @@ else
 fi
 mkdir -p "${work}" "${out}"
 
+# Work and output stay outside the read-only source mount. A nested mount
+# under /src is read-only when the parent bind is read-only.
 "${engine[@]}" run --rm --privileged --network=host \
     -v "${root}:/src:ro${volume_suffix}" \
-    -v "${work}:/src/iso/work${volume_suffix}" \
-    -v "${out}:/src/iso/out${volume_suffix}" \
+    -v "${work}:/work${volume_suffix}" \
+    -v "${out}:/out${volume_suffix}" \
     "${image}" \
     bash -euo pipefail -c '
         pacman -Sy --noconfirm archiso grub
         pacman -Q archiso grub
-        mkarchiso -v -w /src/iso/work -o /src/iso/out /src/iso/archiso/profiles/anvex
+        mkarchiso -v -w /work -o /out /src/iso/archiso/profiles/anvex
     '
 
 iso="$(find "${out}" -maxdepth 1 -type f -name "anvex-linux-*.iso" | sort | tail -n 1)"
