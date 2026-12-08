@@ -4,7 +4,7 @@ A custom Wayland session written in Rust. The compositor is the critical process
 
 | Path | Process | Language |
 |---|---|---|
-| `compositor/` | Window management, input, rendering, workspaces | Rust. Smithay is the candidate and is not committed yet. |
+| `compositor/` | Window management, input, rendering, workspaces | Rust. The Smithay proof maps one Wayland client in QEMU. DRM/KMS is still unevaluated. |
 | `shell/` | Session manager | Rust |
 | `panel/` | Top panel and application menu | Rust |
 | `dock/` | Pinned and running applications | Rust |
@@ -19,7 +19,7 @@ A custom Wayland session written in Rust. The compositor is the critical process
 | `services/` | systemd user units and D-Bus interface notes | — |
 | `tests/` | Desktop tests | — |
 
-No crate exists yet. The next desktop milestone is a Smithay proof of concept that launches Wayland clients and manages windows in QEMU.
+The compositor proof lives in `compositor/`. It maps one Wayland client inside a QEMU session. Smithay remains a candidate: this process does not drive DRM/KMS yet.
 
 Proposed D-Bus names, still unimplemented: `org.anvex.Desktop`, `org.anvex.Compositor`, `org.anvex.Dock`, `org.anvex.Search`, `org.anvex.Settings`, `org.anvex.Control`.
 
