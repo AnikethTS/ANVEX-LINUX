@@ -20,7 +20,7 @@ sudo podman run --rm --network=host \
     -e CARGO_TERM_COLOR=never \
     "${image}" \
     bash -euo pipefail -c '
-        pacman -Sy --noconfirm rust gcc pkgconf wayland libxkbcommon mesa libglvnd
+        pacman -Sy --noconfirm rust gcc pkgconf wayland libxkbcommon mesa libglvnd libdrm libinput seatd
         cargo build --release --manifest-path /src/desktop/compositor/Cargo.toml
     '
 
