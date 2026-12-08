@@ -1,5 +1,5 @@
-//! One DRM connector, one CRTC, and libinput on the seat that owns the device.
-//! This is the display path Smithay drives itself. It is not the nested winit backend.
+//! DRM connectors on the seat's GPU, each with its own CRTC, plus libinput.
+//! Outputs are placed left to right. This is the display path Smithay drives itself.
 
 use std::{rc::Rc, time::Duration};
 
@@ -47,11 +47,16 @@ type ScanoutAllocator = GbmAllocator<DrmDeviceFd>;
 type ScanoutExporter = GbmFramebufferExporter<DrmDeviceFd>;
 type ScanoutOutput = DrmOutput<ScanoutAllocator, ScanoutExporter, (), DrmDeviceFd>;
 
-struct Kms {
+struct Scanout {
     drm_output: ScanoutOutput,
-    renderer: GlesRenderer,
     output: Output,
+    crtc: crtc::Handle,
     frame_pending: bool,
+}
+
+struct Kms {
+    scanouts: Vec<Scanout>,
+    renderer: GlesRenderer,
 }
 
 pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<(), Box<dyn std::error::Error>> {
@@ -70,10 +75,7 @@ pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<
     let driver = BasicDevice::get_driver(&device)
         .map(|driver| driver.name().to_string_lossy().into_owned())
         .unwrap_or_else(|_| "unknown".to_string());
-    let (info, crtc, drm_mode) = select_output(&device)?;
-    let mode_size = drm_mode.size();
-    let refresh = drm_mode.vrefresh() as i32 * 1000;
-    let output_name = format!("{}-{}", info.interface().as_str(), info.interface_id());
+    let chosen = select_outputs(&device)?;
 
     let gbm = GbmDevice::new(fd)?;
     let display = unsafe { EGLDisplay::new(gbm.clone())? };
@@ -81,26 +83,6 @@ pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<
     let mut renderer = unsafe { GlesRenderer::new(context)? };
     let renderer_formats: Vec<_> = renderer.egl_context().dmabuf_render_formats().iter().copied().collect();
     let software = if renderer.is_software() { "yes" } else { "no" };
-
-    let (phys_w, phys_h) = info.size().unwrap_or((0, 0));
-    let output = Output::new(
-        output_name.clone(),
-        PhysicalProperties {
-            size: (phys_w as i32, phys_h as i32).into(),
-            subpixel: Subpixel::Unknown,
-            make: "ANVEX".into(),
-            model: "Compositor".into(),
-            serial_number: "Unknown".into(),
-        },
-    );
-    let _global = output.create_global::<Anvex>(&state.display_handle);
-    let wl_mode = WlMode {
-        size: (mode_size.0 as i32, mode_size.1 as i32).into(),
-        refresh,
-    };
-    output.change_current_state(Some(wl_mode), Some(Transform::Normal), None, Some((0, 0).into()));
-    output.set_preferred(wl_mode);
-    state.space.map_output(&output, (0, 0));
 
     let allocator = GbmAllocator::new(gbm.clone(), GbmBufferFlags::RENDERING | GbmBufferFlags::SCANOUT);
     let exporter = GbmFramebufferExporter::new(gbm.clone(), NodeFilter::All);
@@ -112,34 +94,65 @@ pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<
         [Fourcc::Xrgb8888, Fourcc::Argb8888],
         renderer_formats,
     );
-    let drm_output = {
-        let mut locked = manager.lock();
-        locked
-            .initialize_output::<_, WaylandSurfaceRenderElement<GlesRenderer>>(
-                crtc,
-                drm_mode,
-                &[info.handle()],
-                &output,
-                None,
-                &mut renderer,
-                &DrmOutputRenderElements::default(),
-            )
-            .map_err(|err| format!("failed to modeset {output_name}: {err}"))?
-    };
-    // The manager owns the device. The output handle shares its swapchain.
+
+    let mut scanouts = Vec::new();
+    let mut origin_x = 0;
+    for (info, crtc, drm_mode) in chosen {
+        let mode_size = drm_mode.size();
+        let refresh = drm_mode.vrefresh() as i32 * 1000;
+        let output_name = format!("{}-{}", info.interface().as_str(), info.interface_id());
+        let (phys_w, phys_h) = info.size().unwrap_or((0, 0));
+        let output = Output::new(
+            output_name.clone(),
+            PhysicalProperties {
+                size: (phys_w as i32, phys_h as i32).into(),
+                subpixel: Subpixel::Unknown,
+                make: "ANVEX".into(),
+                model: "Compositor".into(),
+                serial_number: "Unknown".into(),
+            },
+        );
+        let _global = output.create_global::<Anvex>(&state.display_handle);
+        let wl_mode = WlMode {
+            size: (mode_size.0 as i32, mode_size.1 as i32).into(),
+            refresh,
+        };
+        let origin = (origin_x, 0).into();
+        output.change_current_state(Some(wl_mode), Some(Transform::Normal), None, Some(origin));
+        output.set_preferred(wl_mode);
+        state.space.map_output(&output, origin);
+
+        let drm_output = {
+            let mut locked = manager.lock();
+            locked
+                .initialize_output::<_, WaylandSurfaceRenderElement<GlesRenderer>>(
+                    crtc,
+                    drm_mode,
+                    &[info.handle()],
+                    &output,
+                    None,
+                    &mut renderer,
+                    &DrmOutputRenderElements::default(),
+                )
+                .map_err(|err| format!("failed to modeset {output_name}: {err}"))?
+        };
+        println!(
+            "ANVEX_KMS_READY {output_name} {}x{} x={origin_x} driver={driver} software={software}",
+            mode_size.0, mode_size.1
+        );
+        origin_x += mode_size.0 as i32;
+        scanouts.push(Scanout {
+            drm_output,
+            output,
+            crtc,
+            frame_pending: false,
+        });
+    }
+    // The manager owns the device. Each output handle shares its swapchain.
     drop(manager);
+    println!("ANVEX_OUTPUTS {}", scanouts.len());
 
-    println!(
-        "ANVEX_KMS_READY {output_name} {}x{} driver={driver} software={software}",
-        mode_size.0, mode_size.1
-    );
-
-    let kms = Rc::new(std::cell::RefCell::new(Kms {
-        drm_output,
-        renderer,
-        output,
-        frame_pending: false,
-    }));
+    let kms = Rc::new(std::cell::RefCell::new(Kms { scanouts, renderer }));
 
     let handle = event_loop.handle();
     handle.insert_source(notifier, |event, _, _| match event {
@@ -149,12 +162,14 @@ pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<
     handle.insert_source(drm_notifier, {
         let kms = kms.clone();
         move |event, _, state| {
-            if let DrmEvent::VBlank(_) = event {
+            if let DrmEvent::VBlank(crtc) = event {
                 {
                     let mut kms = kms.borrow_mut();
-                    kms.frame_pending = false;
-                    if let Err(err) = kms.drm_output.frame_submitted() {
-                        eprintln!("ANVEX_KMS_ERROR vblank {err}");
+                    if let Some(scanout) = kms.scanouts.iter_mut().find(|scanout| scanout.crtc == crtc) {
+                        scanout.frame_pending = false;
+                        if let Err(err) = scanout.drm_output.frame_submitted() {
+                            eprintln!("ANVEX_KMS_ERROR vblank {err}");
+                        }
                     }
                 }
                 redraw(state, &kms);
@@ -186,55 +201,67 @@ pub fn init_kms(event_loop: &mut EventLoop<Anvex>, state: &mut Anvex) -> Result<
 }
 
 fn redraw(state: &mut Anvex, kms: &Rc<std::cell::RefCell<Kms>>) {
-    let output = {
+    let presented = {
         let mut kms = kms.borrow_mut();
-        if kms.frame_pending {
-            return;
-        }
-        let Kms {
-            drm_output,
-            renderer,
-            output,
-            frame_pending,
-        } = &mut *kms;
-        let elements = match state.space.render_elements_for_output::<GlesRenderer>(renderer, output, 1.0) {
-            Ok(elements) => elements,
-            Err(err) => {
-                eprintln!("ANVEX_KMS_ERROR elements {err}");
-                return;
+        let Kms { scanouts, renderer } = &mut *kms;
+        let mut presented = Vec::new();
+        for scanout in scanouts.iter_mut() {
+            if scanout.frame_pending {
+                continue;
             }
-        };
-        match drm_output.render_frame::<_, _>(renderer, &elements, [0.1, 0.1, 0.1, 1.0], FrameFlags::DEFAULT) {
-            Ok(frame) if !frame.is_empty => {
-                if let Err(err) = drm_output.queue_frame(()) {
-                    eprintln!("ANVEX_KMS_ERROR queue {err}");
-                } else {
-                    *frame_pending = true;
+            let elements = match state
+                .space
+                .render_elements_for_output::<GlesRenderer>(renderer, &scanout.output, 1.0)
+            {
+                Ok(elements) => elements,
+                Err(err) => {
+                    eprintln!("ANVEX_KMS_ERROR elements {err}");
+                    continue;
                 }
+            };
+            match scanout
+                .drm_output
+                .render_frame::<_, _>(renderer, &elements, [0.1, 0.1, 0.1, 1.0], FrameFlags::DEFAULT)
+            {
+                Ok(frame) if !frame.is_empty => {
+                    if let Err(err) = scanout.drm_output.queue_frame(()) {
+                        eprintln!("ANVEX_KMS_ERROR queue {err}");
+                    } else {
+                        scanout.frame_pending = true;
+                    }
+                }
+                Ok(_) => {}
+                Err(err) => eprintln!("ANVEX_KMS_ERROR render {err}"),
             }
-            Ok(_) => {}
-            Err(err) => eprintln!("ANVEX_KMS_ERROR render {err}"),
+            presented.push(scanout.output.clone());
         }
-        output.clone()
+        presented
     };
 
-    state.space.elements().for_each(|window| {
-        window.send_frame(&output, state.start_time.elapsed(), Some(Duration::ZERO), |_, _| {
-            Some(output.clone())
-        })
-    });
+    for output in &presented {
+        state.space.elements().for_each(|window| {
+            window.send_frame(output, state.start_time.elapsed(), Some(Duration::ZERO), |_, _| {
+                Some(output.clone())
+            })
+        });
+    }
     state.space.refresh();
     state.popups.cleanup();
     let _ = state.display_handle.flush_clients();
 }
 
-fn select_output(
+fn select_outputs(
     device: &DrmDevice,
-) -> Result<(connector::Info, crtc::Handle, smithay::reexports::drm::control::Mode), Box<dyn std::error::Error>> {
+) -> Result<Vec<(connector::Info, crtc::Handle, smithay::reexports::drm::control::Mode)>, Box<dyn std::error::Error>>
+{
     let resources = device.resource_handles()?;
+    let mut used = Vec::new();
+    let mut chosen = Vec::new();
     for handle in resources.connectors() {
         let info = device.get_connector(*handle, true)?;
+        let name = format!("{}-{}", info.interface().as_str(), info.interface_id());
         if info.state() != connector::State::Connected {
+            println!("ANVEX_CONNECTOR {name} {:?}", info.state());
             continue;
         }
         let Some(mode) = info
@@ -244,16 +271,26 @@ fn select_output(
             .find(|mode| mode.mode_type().contains(ModeTypeFlags::PREFERRED))
             .or_else(|| info.modes().first().copied())
         else {
+            println!("ANVEX_CONNECTOR {name} no-mode");
             continue;
         };
-        for encoder_handle in info.encoders() {
-            let Ok(encoder) = device.get_encoder(*encoder_handle) else {
-                continue;
-            };
-            if let Some(crtc) = resources.filter_crtcs(encoder.possible_crtcs()).into_iter().next() {
-                return Ok((info, crtc, mode));
-            }
-        }
+        let crtc = info.encoders().iter().find_map(|encoder_handle| {
+            let encoder = device.get_encoder(*encoder_handle).ok()?;
+            resources
+                .filter_crtcs(encoder.possible_crtcs())
+                .into_iter()
+                .find(|crtc| !used.contains(crtc))
+        });
+        let Some(crtc) = crtc else {
+            println!("ANVEX_CONNECTOR {name} no-crtc");
+            continue;
+        };
+        used.push(crtc);
+        chosen.push((info, crtc, mode));
     }
-    Err("no connected DRM connector with a mode and a CRTC".into())
+    if chosen.is_empty() {
+        Err("no connected DRM connector with a mode and a CRTC".into())
+    } else {
+        Ok(chosen)
+    }
 }

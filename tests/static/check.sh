@@ -32,6 +32,7 @@ done
 echo "compositor contract"
 grep -q "ANVEX_COMPOSITOR_READY" desktop/compositor/anvex-compositor/src/main.rs
 grep -q "ANVEX_KMS_READY" desktop/compositor/anvex-compositor/src/kms.rs
+grep -q "ANVEX_OUTPUTS" desktop/compositor/anvex-compositor/src/kms.rs
 grep -q "ANVEX_INPUT_DEVICE" desktop/compositor/anvex-compositor/src/kms.rs
 grep -q -- "--kms" desktop/compositor/guest-session.sh
 grep -q "ANVEX_WINDOW_MAPPED" desktop/compositor/anvex-compositor/src/handlers/xdg_shell.rs

@@ -4,7 +4,7 @@ A custom Wayland session written in Rust. The compositor is the critical process
 
 | Path | Process | Language |
 |---|---|---|
-| `compositor/` | Window management, input, rendering, workspaces | Rust. The Smithay proof modesets one virtio-gpu connector in QEMU, opens libinput, and maps one client. Multi-monitor placement is still unevaluated. |
+| `compositor/` | Window management, input, rendering, workspaces | Rust. The Smithay proof modesets two virtio-gpu connectors side by side in QEMU, opens libinput, and maps one client. |
 | `shell/` | Session manager | Rust |
 | `panel/` | Top panel and application menu | Rust |
 | `dock/` | Pinned and running applications | Rust |
@@ -19,7 +19,7 @@ A custom Wayland session written in Rust. The compositor is the critical process
 | `services/` | systemd user units and D-Bus interface notes | — |
 | `tests/` | Desktop tests | — |
 
-The compositor proof lives in `compositor/`. It modesets one connector, reads libinput on that seat, and maps one Wayland client. Smithay remains a candidate: the QEMU renderer was software EGL, and multi-monitor placement is still unevaluated.
+The compositor proof lives in `compositor/`. It modesets two connectors on one GPU, places the second to the right of the first, reads libinput on that seat, and maps one Wayland client. Smithay remains a candidate: the QEMU renderer was software EGL.
 
 Proposed D-Bus names, still unimplemented: `org.anvex.Desktop`, `org.anvex.Compositor`, `org.anvex.Dock`, `org.anvex.Search`, `org.anvex.Settings`, `org.anvex.Control`.
 
