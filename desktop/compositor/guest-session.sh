@@ -19,7 +19,16 @@ if [[ ! -f /etc/pacman.d/gnupg/trustdb.gpg ]]; then
 fi
 
 echo "ANVEX_SESSION_STAGE packages"
-pacman -Sy --noconfirm mesa libglvnd wayland libxkbcommon seatd libdrm libinput
+installed=0
+for attempt in 1 2 3; do
+    if pacman -Sy --noconfirm mesa libglvnd wayland libxkbcommon seatd libdrm libinput; then
+        installed=1
+        break
+    fi
+    echo "ANVEX_SESSION_STAGE packages retry ${attempt}"
+    sleep 3
+done
+test "${installed}" -eq 1
 
 echo "ANVEX_SESSION_STAGE display"
 modprobe virtio_gpu || true

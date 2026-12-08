@@ -113,7 +113,9 @@ def main() -> None:
         "-m", "4096",
         "-smp", "2",
         "-display", "none",
-        "-vga", "virtio",
+        "-vga", "none",
+        "-device",
+        '{"driver":"virtio-gpu-pci","max_outputs":2,"outputs":[{"name":"left","xres":1280,"yres":800},{"name":"right","xres":1024,"yres":768}]}',
         "-device", "virtio-rng-pci",
         "-device", "virtio-keyboard-pci",
         "-device", "virtio-mouse-pci",
@@ -148,17 +150,28 @@ def main() -> None:
         text = mapped.decode("utf-8", "replace")
         if "ANVEX_WINDOW_MAPPED anvex-proof" not in text:
             raise SystemExit("compositor did not map a window\n" + text[-4000:])
-        for marker in (b"ANVEX_KMS_READY", b"ANVEX_INPUT_DEVICE", b"ANVEX_CLIENT_CONFIGURED"):
+        for marker in (b"ANVEX_OUTPUTS 2", b"ANVEX_INPUT_DEVICE", b"ANVEX_CLIENT_CONFIGURED"):
             if marker not in mapped:
                 mapped += read_until(sock, marker, time.monotonic() + 30)
         text = mapped.decode("utf-8", "replace")
         missing = [
             marker
-            for marker in ("ANVEX_KMS_READY", "ANVEX_INPUT_DEVICE", "ANVEX_CLIENT_CONFIGURED")
+            for marker in ("ANVEX_OUTPUTS 2", "ANVEX_INPUT_DEVICE", "ANVEX_CLIENT_CONFIGURED")
             if marker not in text
         ]
-        if missing:
-            raise SystemExit("compositor session missed " + ", ".join(missing) + "\n" + text[-4000:])
+        origins = []
+        for line in text.splitlines():
+            if "ANVEX_KMS_READY" not in line:
+                continue
+            origin = next((part.split("=", 1)[1] for part in line.split() if part.startswith("x=")), None)
+            origins.append(origin)
+        if missing or origins.count("0") != 1 or len(origins) < 2:
+            raise SystemExit(
+                "compositor session missed a second output "
+                + ", ".join(missing)
+                + f" origins={origins}\n"
+                + text[-4000:]
+            )
         print("compositor session passed")
     finally:
         sock.close()
