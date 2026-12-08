@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Boot the live ISO in QEMU and require the compositor to map the proof client."""
+"""Boot the live ISO in QEMU and require the compositor to map the panel and the proof client."""
 
 from __future__ import annotations
 
 import os
+import re
 import socket
 import subprocess
 import tempfile
@@ -35,6 +36,7 @@ def read_until(sock: socket.socket, marker: bytes, deadline: float) -> bytes:
     while time.monotonic() < deadline:
         if marker in buf:
             _show_new(buf, shown)
+            _show_tail(buf, shown)
             return buf
         try:
             chunk = sock.recv(65536)
@@ -49,6 +51,12 @@ def read_until(sock: socket.socket, marker: bytes, deadline: float) -> bytes:
             last_note = time.monotonic()
     _show_new(buf, shown)
     return buf
+
+
+def _show_tail(buf: bytes, shown: int) -> None:
+    line = buf[shown:].decode("utf-8", "replace").strip()
+    if line and ("ANVEX_" in line or line.startswith("::") or "error" in line.lower()):
+        print(line, flush=True)
 
 
 def _show_new(buf: bytes, shown: int) -> int:
@@ -150,15 +158,33 @@ def main() -> None:
         text = mapped.decode("utf-8", "replace")
         if "ANVEX_WINDOW_MAPPED anvex-proof" not in text:
             raise SystemExit("compositor did not map a window\n" + text[-4000:])
-        for marker in (b"ANVEX_OUTPUTS 2", b"ANVEX_INPUT_DEVICE", b"ANVEX_CLIENT_CONFIGURED"):
+        for marker in (
+            b"ANVEX_OUTPUTS 2",
+            b"ANVEX_INPUT_DEVICE",
+            b"ANVEX_CLIENT_CONFIGURED 256x256",
+            b"ANVEX_PANEL_MAPPED",
+            b"ANVEX_PANEL_CONFIGURED",
+            b"ANVEX_PANEL_THEME",
+        ):
             if marker not in mapped:
                 mapped += read_until(sock, marker, time.monotonic() + 30)
         text = mapped.decode("utf-8", "replace")
         missing = [
             marker
-            for marker in ("ANVEX_OUTPUTS 2", "ANVEX_INPUT_DEVICE", "ANVEX_CLIENT_CONFIGURED")
+            for marker in (
+                "ANVEX_OUTPUTS 2",
+                "ANVEX_INPUT_DEVICE",
+                "ANVEX_CLIENT_CONFIGURED 256x256",
+                "ANVEX_PANEL_MAPPED",
+                "ANVEX_PANEL_CONFIGURED",
+                "ANVEX_PANEL_THEME surface=#1B1F27 accent=#438BFF",
+            )
             if marker not in text
         ]
+        panel_mapped = re.search(r"ANVEX_PANEL_MAPPED (\d+x32) x=0", text)
+        panel_configured = re.search(r"ANVEX_PANEL_CONFIGURED (\d+x32)", text)
+        if panel_mapped is None or panel_configured is None or panel_mapped.group(1) != panel_configured.group(1):
+            missing.append("panel size")
         origins = []
         for line in text.splitlines():
             if "ANVEX_KMS_READY" not in line:

@@ -21,8 +21,9 @@ sudo podman run --rm --network=host \
     "${image}" \
     bash -euo pipefail -c '
         pacman -Sy --noconfirm rust gcc pkgconf wayland libxkbcommon mesa libglvnd libdrm libinput seatd
-        cargo build --release --manifest-path /src/desktop/compositor/Cargo.toml
+        cargo build --release --manifest-path /src/desktop/Cargo.toml --target-dir /src/desktop/compositor/target
     '
 
 echo "built ${root}/desktop/compositor/target/release/anvex-compositor"
 echo "built ${root}/desktop/compositor/target/release/anvex-proof-client"
+echo "built ${root}/desktop/compositor/target/release/anvex-panel"

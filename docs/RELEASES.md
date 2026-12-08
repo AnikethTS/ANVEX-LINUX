@@ -35,7 +35,7 @@ This calendar is a planning aid. It starts once a release train actually exists.
 4. Snapshot repositories, signing, testing, and promotion.
 5. Installer, proven on disposable QEMU disks.
 6. Smithay proof of concept that runs Wayland clients. The compositor modesets two virtio-gpu connectors in QEMU, places them side by side, opens libinput on that seat, and maps one client. The measured outputs were Virtual-1 at 1280x800 from x=0 and Virtual-2 at 1024x768 from x=1280, driver `virtio_gpu`, with a software EGL renderer.
-7. Panel, dock, launcher, workspaces, themes, and accessibility basics.
+7. Panel, dock, launcher, workspaces, themes, and accessibility basics. The first slice is a separate panel process. In the QEMU session the compositor places it across the top of the first output at 32px, the 4px grid times eight, and the panel draws the dark surface `#1B1F27` with accent `#438BFF`. Dock, launcher, workspaces, and accessibility are still open.
 8. Beta: hardware, security review, upgrade and recovery results.
 9. Stable 1.0: support policy, signed artifacts, release notes, recovery guidance.
 
