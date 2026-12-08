@@ -6,7 +6,7 @@ ANVEX is a monorepo. Keep a component here until it has its own release cycle, o
 
 - Read the current tree and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing it.
 - Describe the change, then implement the smallest increment that moves a milestone forward.
-- Add or update a test when the change has behavior to check. `tests/foundation/check.sh` covers the baseline documents.
+- Add or update a test when the change has behavior to check. `bash tests/foundation/check.sh` is the host suite. Pull requests also compile the compositor and boot the live image.
 - Run the relevant checks and record the exact result.
 - Record architecture changes as an ADR in `docs/ADR/` before the code depends on them.
 - Accepted ADRs are the project baseline. Proposed ADRs still need a prototype or an explicit acceptance.

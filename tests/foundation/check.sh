@@ -145,4 +145,6 @@ fi
 
 python3 tests/packages/test_snapshot.py
 bash tests/installer/test_guard.sh
+bash tests/static/check.sh
+python3 tests/performance/test_parse.py
 echo "foundation check passed ($version)"

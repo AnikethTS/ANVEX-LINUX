@@ -10,7 +10,15 @@ The current host for this checkout is a Fedora machine. pacman and archiso belon
 bash tests/foundation/check.sh
 ```
 
-That script checks the baseline documents, manifests, design tokens, and logo. It does not build an ISO.
+That script checks the baseline documents, the snapshot and installer guards, the performance parsers, and the shell and Python syntax. It does not build an ISO.
+
+GitHub runs that script on every pull request as the `baseline` check. The `compositor` check compiles the Smithay compositor. The `live-image` check builds the ISO in a container and boots it in QEMU until `ANVEX_LIVE_READY`. Installing onto a disk, and mapping a client inside the nested compositor session, still run on a machine with the built ISO:
+
+```bash
+python3 installer/qemu-install.py iso/out/anvex-linux-0.1.0-dev-x86_64.iso
+bash desktop/compositor/build-container.sh
+python3 desktop/compositor/qemu-session.py
+```
 
 ## Disposable Arch VM
 
