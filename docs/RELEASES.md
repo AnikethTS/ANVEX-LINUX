@@ -34,7 +34,7 @@ This calendar is a planning aid. It starts once a release train actually exists.
 3. Performance baseline harness and published method.
 4. Snapshot repositories, signing, testing, and promotion.
 5. Installer, proven on disposable QEMU disks.
-6. Smithay proof of concept that runs Wayland clients.
+6. Smithay proof of concept that runs Wayland clients. The first proof maps one client inside QEMU. Smithay driving DRM/KMS is still open.
 7. Panel, dock, launcher, workspaces, themes, and accessibility basics.
 8. Beta: hardware, security review, upgrade and recovery results.
 9. Stable 1.0: support policy, signed artifacts, release notes, recovery guidance.

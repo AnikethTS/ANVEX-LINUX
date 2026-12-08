@@ -1,0 +1,19 @@
+[package]
+name = "anvex-compositor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Window management follows Smithay's smallvil example (MIT).
+# Smithay itself stays a candidate until DRM/KMS, libinput, and multi-monitor are shown.
+
+[dependencies]
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+bitflags = "2.2.1"
+
+[dependencies.smithay]
+git = "https://github.com/Smithay/smithay"
+rev = "908eee4889596c92edcba1a0d1b6d1f505fd4b66"
+default-features = false
+features = ["backend_winit", "wayland_frontend", "desktop"]

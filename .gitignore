@@ -3,7 +3,7 @@
 *.pkg.tar.xz
 *.pkg.tar.gz
 pkg/
-src/
+/src/
 *.log
 
 # ISO and archiso work directories
@@ -13,6 +13,7 @@ iso/**/out/
 
 # Rust
 target/
+desktop/compositor/.cargo/
 **/*.rs.bk
 
 # Python
