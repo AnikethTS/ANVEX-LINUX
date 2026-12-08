@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run inside the live ISO. Weston owns the display. anvex-compositor maps the proof client.
+# Run inside the live ISO. anvex-compositor modesets the virtio GPU and maps the proof client.
 set -euxo pipefail
 
 root="/mnt/anvex"
@@ -19,43 +19,20 @@ if [[ ! -f /etc/pacman.d/gnupg/trustdb.gpg ]]; then
 fi
 
 echo "ANVEX_SESSION_STAGE packages"
-pacman -Sy --noconfirm weston wayland libxkbcommon mesa libglvnd
+pacman -Sy --noconfirm mesa libglvnd wayland libxkbcommon seatd libdrm libinput
 
 echo "ANVEX_SESSION_STAGE display"
 modprobe virtio_gpu || true
+modprobe virtio_input || true
 mkdir -p /run/user/0
 chmod 700 /run/user/0
 export XDG_RUNTIME_DIR=/run/user/0
 export LIBSEAT_BACKEND=seatd
 echo "ANVEX_SESSION_STAGE dri $(ls /dev/dri 2>&1 | tr '\n' ' ')"
-if ! command -v seatd-launch >/dev/null; then
-    pacman -S --noconfirm seatd
-fi
 
-run_weston() {
-    local backend="$1"
-    shift
-    echo "ANVEX_SESSION_STAGE weston ${backend}"
-    cat >/tmp/run-weston.sh <<EOF
+cat >/tmp/run-kms.sh <<EOF
 #!/bin/bash
-exec weston --backend=${backend} --socket=anvex-nested $* -- ${compositor} -c ${client}
+exec ${compositor} --kms -c ${client}
 EOF
-    chmod 755 /tmp/run-weston.sh
-    set +e
-    if [[ "${backend}" == headless* ]]; then
-        /tmp/run-weston.sh 2>&1 | sed -u 's/^/ANVEX_LOG /'
-    else
-        seatd-launch /tmp/run-weston.sh 2>&1 | sed -u 's/^/ANVEX_LOG /'
-    fi
-    local status=${PIPESTATUS[0]}
-    echo "ANVEX_WESTON_EXIT ${backend} ${status}"
-    return "${status}"
-}
-
-if [[ -d /dev/dri ]]; then
-    run_weston drm-backend.so && exit 0
-    run_weston drm && exit 0
-fi
-run_weston headless-backend.so --width=1280 --height=720 && exit 0
-run_weston headless --width=1280 --height=720
-exit $?
+chmod 755 /tmp/run-kms.sh
+seatd-launch /tmp/run-kms.sh

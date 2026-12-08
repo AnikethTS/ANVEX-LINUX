@@ -115,6 +115,8 @@ def main() -> None:
         "-display", "none",
         "-vga", "virtio",
         "-device", "virtio-rng-pci",
+        "-device", "virtio-keyboard-pci",
+        "-device", "virtio-mouse-pci",
         "-serial", f"unix:{serial},server=on,wait=off",
         "-monitor", "none",
         "-netdev", "user,id=net0",
@@ -146,11 +148,17 @@ def main() -> None:
         text = mapped.decode("utf-8", "replace")
         if "ANVEX_WINDOW_MAPPED anvex-proof" not in text:
             raise SystemExit("compositor did not map a window\n" + text[-4000:])
-        if "ANVEX_CLIENT_CONFIGURED" not in text:
-            mapped += read_until(sock, b"ANVEX_CLIENT_CONFIGURED", time.monotonic() + 30)
-            text = mapped.decode("utf-8", "replace")
-        if "ANVEX_CLIENT_CONFIGURED" not in text:
-            raise SystemExit("client was not configured\n" + text[-4000:])
+        for marker in (b"ANVEX_KMS_READY", b"ANVEX_INPUT_DEVICE", b"ANVEX_CLIENT_CONFIGURED"):
+            if marker not in mapped:
+                mapped += read_until(sock, marker, time.monotonic() + 30)
+        text = mapped.decode("utf-8", "replace")
+        missing = [
+            marker
+            for marker in ("ANVEX_KMS_READY", "ANVEX_INPUT_DEVICE", "ANVEX_CLIENT_CONFIGURED")
+            if marker not in text
+        ]
+        if missing:
+            raise SystemExit("compositor session missed " + ", ".join(missing) + "\n" + text[-4000:])
         print("compositor session passed")
     finally:
         sock.close()

@@ -4,6 +4,7 @@ mod handlers;
 
 mod grabs;
 mod input;
+mod kms;
 mod state;
 mod winit;
 
@@ -19,8 +20,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut state = Anvex::new(&mut event_loop, display);
 
-    // Open a Wayland/X11 window for our nested compositor
-    crate::winit::init_winit(&mut event_loop, &mut state)?;
+    if std::env::args().any(|arg| arg == "--kms") {
+        crate::kms::init_kms(&mut event_loop, &mut state)?;
+    } else {
+        crate::winit::init_winit(&mut event_loop, &mut state)?;
+    }
 
     // Set WAYLAND_DISPLAY to our socket name, so child processes connect to Anvex rather
     // than the host compositor
@@ -46,7 +50,7 @@ fn init_logging() {
 }
 
 fn spawn_client() {
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args().skip(1).filter(|arg| arg != "--kms");
     let flag = args.next();
     let arg = args.next();
 
