@@ -38,6 +38,14 @@ grep -q -- "--kms" desktop/compositor/guest-session.sh
 grep -q "ANVEX_WINDOW_MAPPED" desktop/compositor/anvex-compositor/src/handlers/xdg_shell.rs
 grep -q "ANVEX_CLIENT_CONFIGURED" desktop/compositor/anvex-proof-client/src/main.rs
 grep -q "anvex-proof" desktop/compositor/anvex-proof-client/src/main.rs
+grep -q "anvex-panel" desktop/panel/src/main.rs
+grep -q "ANVEX_PANEL_CONFIGURED" desktop/panel/src/main.rs
+grep -q "ANVEX_PANEL_MAPPED" desktop/compositor/anvex-compositor/src/handlers/xdg_shell.rs
+grep -q "anvex-panel" desktop/compositor/guest-session.sh
+grep -q '#1B1F27' desktop/themes/tokens.toml
+grep -q '#438BFF' desktop/themes/tokens.toml
+grep -q '#1B1F27' desktop/panel/src/main.rs
+grep -q '#438BFF' desktop/panel/src/main.rs
 
 echo "installer confirm stops on a missing disk"
 install="installer/engine/anvex-install"

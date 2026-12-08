@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Run inside the live ISO. anvex-compositor modesets the virtio GPU and maps the proof client.
+# Run inside the live ISO. anvex-compositor modesets the virtio GPU, maps the panel, and maps the proof client.
 set -euxo pipefail
 
 root="/mnt/anvex"
 compositor="${root}/target/release/anvex-compositor"
 client="${root}/target/release/anvex-proof-client"
+panel="${root}/target/release/anvex-panel"
 
 if ! grep -q '^Server ' /etc/pacman.d/mirrorlist; then
     printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >/etc/pacman.d/mirrorlist
@@ -39,9 +40,15 @@ export XDG_RUNTIME_DIR=/run/user/0
 export LIBSEAT_BACKEND=seatd
 echo "ANVEX_SESSION_STAGE dri $(ls /dev/dri 2>&1 | tr '\n' ' ')"
 
+cat >/tmp/run-clients.sh <<EOF
+#!/bin/bash
+${panel} &
+exec ${client}
+EOF
+chmod 755 /tmp/run-clients.sh
 cat >/tmp/run-kms.sh <<EOF
 #!/bin/bash
-exec ${compositor} --kms -c ${client}
+exec ${compositor} --kms -c /tmp/run-clients.sh
 EOF
 chmod 755 /tmp/run-kms.sh
 seatd-launch /tmp/run-kms.sh

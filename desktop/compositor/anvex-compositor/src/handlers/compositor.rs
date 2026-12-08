@@ -41,7 +41,7 @@ impl CompositorHandler for Anvex {
             }
         };
 
-        xdg_shell::handle_commit(&mut self.popups, &self.space, surface);
+        xdg_shell::handle_commit(self, surface);
         resize_grab::handle_commit(&mut self.space, surface);
     }
 }

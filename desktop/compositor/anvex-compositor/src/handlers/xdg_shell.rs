@@ -1,5 +1,5 @@
 use smithay::{
-    desktop::{PopupKind, PopupManager, Space, Window, find_popup_root_surface, get_popup_toplevel_coords},
+    desktop::{PopupKind, Window, find_popup_root_surface, get_popup_toplevel_coords},
     input::{
         Seat,
         pointer::{Focus, GrabStartData as PointerGrabStartData},
@@ -145,14 +145,18 @@ fn check_grab(
     Some(start_data)
 }
 
+/// Height of the top panel: eight steps of the 4px spacing grid.
+const PANEL_HEIGHT: i32 = 32;
+
 /// Should be called on `WlSurface::commit`
-pub fn handle_commit(popups: &mut PopupManager, space: &Space<Window>, surface: &WlSurface) {
+pub fn handle_commit(state: &mut Anvex, surface: &WlSurface) {
     // Handle toplevel commits.
-    if let Some(window) = space
+    let window = state
+        .space
         .elements()
         .find(|w| w.toplevel().unwrap().wl_surface() == surface)
-        .cloned()
-    {
+        .cloned();
+    if let Some(window) = window {
         let initial_configure_sent = with_states(surface, |states| {
             states
                 .data_map
@@ -164,8 +168,7 @@ pub fn handle_commit(popups: &mut PopupManager, space: &Space<Window>, surface: 
         });
 
         if !initial_configure_sent {
-            window.toplevel().unwrap().send_configure();
-            let title = with_states(surface, |states| {
+            let app_id = with_states(surface, |states| {
                 states
                     .data_map
                     .get::<XdgToplevelSurfaceData>()
@@ -175,16 +178,35 @@ pub fn handle_commit(popups: &mut PopupManager, space: &Space<Window>, surface: 
                     .app_id
                     .clone()
             });
+            let toplevel = window.toplevel().unwrap().clone();
+            if app_id.as_deref() == Some("anvex-panel") {
+                let width = state
+                    .space
+                    .outputs()
+                    .next()
+                    .and_then(|output| output.current_mode())
+                    .map(|mode| mode.size.w)
+                    .filter(|width| *width > 0)
+                    .unwrap_or(1280);
+                toplevel.with_pending_state(|pending| {
+                    pending.size = Some((width, PANEL_HEIGHT).into());
+                });
+                state.space.map_element(window, (0, 0), false);
+                println!("ANVEX_PANEL_MAPPED {width}x{PANEL_HEIGHT} x=0");
+            } else if app_id.as_deref() == Some("anvex-proof") {
+                state.space.map_element(window, (0, PANEL_HEIGHT), false);
+            }
+            toplevel.send_configure();
             println!(
                 "ANVEX_WINDOW_MAPPED {}",
-                title.unwrap_or_else(|| "untitled".to_string())
+                app_id.unwrap_or_else(|| "untitled".to_string())
             );
         }
     }
 
     // Handle popup commits.
-    popups.commit(surface);
-    if let Some(popup) = popups.find_popup(surface) {
+    state.popups.commit(surface);
+    if let Some(popup) = state.popups.find_popup(surface) {
         match popup {
             PopupKind::Xdg(ref xdg) => {
                 if !xdg.is_initial_configure_sent() {
