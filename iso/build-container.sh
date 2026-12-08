@@ -13,15 +13,17 @@ if ! command -v podman >/dev/null 2>&1 && ! command -v docker >/dev/null 2>&1; t
     exit 1
 fi
 
+# Prefer Docker. On GitHub-hosted runners Podman can finish mkarchiso inside
+# the container while the bind-mounted output directory on the host stays empty.
 engine=()
 volume_suffix=""
-if command -v podman >/dev/null 2>&1 && sudo -n podman info >/dev/null 2>&1; then
-    engine=(sudo -n podman)
-    volume_suffix=",Z"
-elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
     engine=(docker)
 elif command -v docker >/dev/null 2>&1 && sudo -n docker info >/dev/null 2>&1; then
     engine=(sudo -n docker)
+elif command -v podman >/dev/null 2>&1 && sudo -n podman info >/dev/null 2>&1; then
+    engine=(sudo -n podman)
+    volume_suffix=",Z"
 else
     echo "pacstrap has to mount /sys inside the build container. Rootless podman cannot do that here, and docker is not available either." >&2
     exit 1
@@ -36,7 +38,14 @@ mkdir -p "${work}" "${out}"
 
 # Work and output stay outside the read-only source mount. A nested mount
 # under /src is read-only when the parent bind is read-only.
-"${engine[@]}" run --rm --privileged --network=host \
+container_name="anvex-iso-build"
+cleanup_container() {
+    "${engine[@]}" rm -f "${container_name}" >/dev/null 2>&1 || true
+}
+trap cleanup_container EXIT
+cleanup_container
+
+"${engine[@]}" run --name "${container_name}" --privileged --network=host \
     -v "${root}:/src:ro${volume_suffix}" \
     -v "${work}:/work${volume_suffix}" \
     -v "${out}:/out${volume_suffix}" \
@@ -49,7 +58,14 @@ mkdir -p "${work}" "${out}"
 
 iso="$(find "${out}" -maxdepth 1 -type f -name "anvex-linux-*.iso" | sort | tail -n 1)"
 if [[ -z "${iso}" ]]; then
+    "${engine[@]}" cp "${container_name}:/out/." "${out}/"
+    iso="$(find "${out}" -maxdepth 1 -type f -name "anvex-linux-*.iso" | sort | tail -n 1)"
+fi
+cleanup_container
+trap - EXIT
+if [[ -z "${iso}" ]]; then
     echo "mkarchiso finished without an anvex-linux ISO in ${out}" >&2
+    ls -la "${out}" >&2 || true
     exit 1
 fi
 echo "ISO: ${iso}"
