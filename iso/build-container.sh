@@ -8,22 +8,36 @@ work="${ANVEX_ISO_WORK:-${root}/iso/work}"
 out="${ANVEX_ISO_OUT:-${root}/iso/out}"
 image="${ANVEX_BUILD_IMAGE:-docker.io/library/archlinux:latest}"
 
-if ! command -v podman >/dev/null 2>&1; then
-    echo "podman is required. The build runs in an Arch container so the host package set stays unchanged." >&2
-    exit 1
-fi
-if ! sudo -n podman info >/dev/null 2>&1; then
-    echo "pacstrap has to mount /sys inside the build container. Rootless podman cannot do that on this host, so the build uses sudo." >&2
+if ! command -v podman >/dev/null 2>&1 && ! command -v docker >/dev/null 2>&1; then
+    echo "podman or docker is required. The build runs in an Arch container so the host package set stays unchanged." >&2
     exit 1
 fi
 
-sudo rm -rf "${work}"
+engine=()
+volume_suffix=""
+if command -v podman >/dev/null 2>&1 && sudo -n podman info >/dev/null 2>&1; then
+    engine=(sudo -n podman)
+    volume_suffix=",Z"
+elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    engine=(docker)
+elif command -v docker >/dev/null 2>&1 && sudo -n docker info >/dev/null 2>&1; then
+    engine=(sudo -n docker)
+else
+    echo "pacstrap has to mount /sys inside the build container. Rootless podman cannot do that here, and docker is not available either." >&2
+    exit 1
+fi
+
+if [[ "${engine[0]}" == "sudo" ]]; then
+    sudo rm -rf "${work}"
+else
+    rm -rf "${work}"
+fi
 mkdir -p "${work}" "${out}"
 
-sudo podman run --rm --privileged --network=host \
-    -v "${root}:/src:ro,Z" \
-    -v "${work}:/src/iso/work:Z" \
-    -v "${out}:/src/iso/out:Z" \
+"${engine[@]}" run --rm --privileged --network=host \
+    -v "${root}:/src:ro${volume_suffix}" \
+    -v "${work}:/src/iso/work${volume_suffix}" \
+    -v "${out}:/src/iso/out${volume_suffix}" \
     "${image}" \
     bash -euo pipefail -c '
         pacman -Sy --noconfirm archiso grub
